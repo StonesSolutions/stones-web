@@ -94,6 +94,14 @@ def cover(slug, eyebrow, l1, l2, photo_name, focus, w, h, out_path, fmt):
     logo = LOGO.resize((lw, int(LOGO.height * lw / LOGO.width)), Image.LANCZOS)
     im.alpha_composite(logo, (M, M))
     d = ImageDraw.Draw(im)
+    # Cabecera tipo periodico: seccion a la derecha y filete bajo la cabecera
+    f_mast = ImageFont.truetype(F_REG, int(h * (0.020 if not square else 0.017)))
+    mast = 'TECNOLOGÍA · NEGOCIOS · ODOO'
+    tr = int(h * 0.006)
+    mw = sum(d.textlength(c, font=f_mast) + tr for c in mast)
+    spaced(d, (w - M - mw, M + int(logo.height * 0.15)), mast, f_mast, SILVER, tr)
+    y_line = M + logo.height + int(h * 0.03)
+    d.rectangle((M, y_line, w - M, y_line + 1), fill=(255, 255, 255, 70))
 
     eye_size = int(h * (0.028 if not square else 0.024))
     f_eye = ImageFont.truetype(F_MED, eye_size)
