@@ -60,6 +60,19 @@ def vgrad(w, h, start, a0=0.97):
     return m.resize((w, h))
 
 
+def tgrad(w, h, stop, a0=0.80):
+    """Mascara vertical: opaca arriba, transparente a partir de stop (fraccion del alto)."""
+    m = Image.new('L', (1, h))
+    px = m.load()
+    for y in range(h):
+        t = max(0.0, min(1.0, y / (h * stop)))
+        px[0, y] = int(255 * a0 * (1 - t) ** 1.5)
+    return m.resize((w, h))
+
+
+FLIP = {'consejo-consultor', 'tips-empresariales'}
+
+
 def spaced(d, xy, text, font, fill, tracking):
     x, y = xy
     for ch in text:
@@ -71,10 +84,13 @@ def spaced(d, xy, text, font, fill, tracking):
 def cover(slug, eyebrow, l1, l2, photo_name, focus, w, h, out_path, fmt):
     square = w == h
     photo = Image.open(f'photos/{photo_name}.png').convert('RGB')
+    if slug in FLIP:
+        photo = photo.transpose(Image.FLIP_LEFT_RIGHT)
     im = fit_photo(photo, w, h, focus).convert('RGBA')
     # Oscurecer un poco la foto completa para que el blanco y el oro respiren
     im = Image.blend(im, Image.new('RGBA', (w, h), BLACK + (255,)), 0.18)
     black = Image.new('RGBA', (w, h), BLACK + (255,))
+    im = Image.composite(black, im, tgrad(w, h, 0.24, 0.78))
     if not square:
         im = Image.composite(black, im, hgrad(w, h, 0.72))
         im = Image.composite(black, im, vgrad(w, h, 0.70, 0.55))
