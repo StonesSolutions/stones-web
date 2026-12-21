@@ -1,5 +1,8 @@
 """Muestras de diagramas editoriales «Stone by stone» (vector, 2400x1350)."""
 import math, random, subprocess, os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sbs_logo'))
+import sbs_logo as SBS
 
 W, H = 2400, 1350
 JADE, GOLD, SILVER, INK, IVORY = '#036D4C', '#D5B84F', '#A4A4A4', '#0b0d0c', '#f6f5f1'
@@ -19,8 +22,7 @@ def head(extra_defs=''):
 
 def masthead(fig, titulo, color, sub, rule):
     return [
-        '<text x="140" y="150" font-size="22" font-weight="600" letter-spacing="9" fill="%s">STONE BY STONE</text>' % color,
-        '<line x1="140" y1="176" x2="196" y2="176" stroke="%s" stroke-width="3"/>' % rule,
+        SBS.inline(140, 150, 50, color, rule)[0],
         '<text x="140" y="1218" font-size="20" font-weight="600" letter-spacing="7" fill="%s">FIG. %s</text>' % (rule, fig),
         '<text x="140" y="1262" font-family="Poppins" font-weight="300" font-size="30" fill="%s">%s</text>' % (color, titulo),
         '<text x="2260" y="1262" text-anchor="end" font-size="17" font-weight="500" letter-spacing="6" fill="%s">STONES BUSINESS GROUP</text>' % sub,

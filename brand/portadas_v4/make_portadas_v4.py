@@ -1,16 +1,18 @@
-"""Portadas por seccion de «Stone by stone» en la linea de diagramas (v4).
+"""Portadas por seccion de «SBS · Stone by Stone» en la linea de diagramas (v4).
 Salida: portada_<slug>_1200x630.png (2400x1260 reales) y portada_<slug>_1080x1080.jpg (2160x2160 reales)."""
-import math, os, subprocess
+import math, os, subprocess, sys
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sbs_logo'))
+import sbs_logo as SBS
 
 JADE, GOLD, SILVER, INK, IVORY = '#036D4C', '#D5B84F', '#A4A4A4', '#0b0d0c', '#f6f5f1'
 OUT = os.path.dirname(os.path.abspath(__file__))
 TH = {
     'ink': dict(bgdef='<radialGradient id="g" cx="80%" cy="12%" r="90%"><stop offset="0" stop-color="#036D4C" stop-opacity=".62"/><stop offset="1" stop-color="#036D4C" stop-opacity="0"/></radialGradient>',
-                bg=[INK, 'url(#g)'], fg='#ffffff', sub=SILVER, line='#ffffff', lo='.36', solid='#0c9f72', acc=GOLD, kick=GOLD, l2=GOLD, knob=INK),
+                bg=[INK, 'url(#g)'], fg='#ffffff', sub=SILVER, logo='#ffffff', logo2=GOLD, line='#ffffff', lo='.36', solid='#0c9f72', acc=GOLD, kick=GOLD, l2=GOLD, knob=INK),
     'jade': dict(bgdef='<radialGradient id="g" cx="12%" cy="0%" r="130%"><stop offset="0" stop-color="#0b8a63"/><stop offset=".45" stop-color="#036D4C"/><stop offset="1" stop-color="#023f2d"/></radialGradient>',
-                 bg=['url(#g)'], fg='#ffffff', sub='#cfe6dc', line='#ffffff', lo='.5', solid='#ffffff', acc=GOLD, kick=GOLD, l2=GOLD, knob='#023f2d'),
-    'ivory': dict(bgdef='', bg=[IVORY], fg=INK, sub='#6b6b6b', line=INK, lo='.4', solid=JADE, acc=GOLD, kick=JADE, l2=JADE, knob=INK),
+                 bg=['url(#g)'], fg='#ffffff', sub='#cfe6dc', logo='#ffffff', logo2=GOLD, line='#ffffff', lo='.5', solid='#ffffff', acc=GOLD, kick=GOLD, l2=GOLD, knob='#023f2d'),
+    'ivory': dict(bgdef='', bg=[IVORY], fg=INK, sub='#6b6b6b', logo=JADE, logo2=JADE, line=INK, lo='.4', solid=JADE, acc=GOLD, kick=JADE, l2=JADE, knob=INK),
 }
 
 
@@ -194,7 +196,7 @@ def d_tips(cx, cy, R, T):
 
 
 CATS = [
-    ('bienvenida', 'BIENVENIDA', 'Nace el blog', 'de Stones.', 'ink', d_bienvenida),
+    ('bienvenida', 'BIENVENIDA', 'Nace SBS,', 'el blog de Stones.', 'ink', d_bienvenida),
     ('tip-odoo', 'TIP ODOO', 'Saca más provecho', 'a tu Odoo.', 'ivory', d_tip),
     ('caso-de-exito', 'CASO DE ÉXITO', 'Casos reales,', 'resultados reales.', 'jade', d_caso),
     ('fiscal-laboral', 'FISCAL Y LABORAL', 'Lo que tu empresa', 'debe saber.', 'ink', d_fiscal),
@@ -219,8 +221,7 @@ def cover(slug, eye, l1, l2, theme, draw, sq):
          '<defs>%s</defs>' % T['bgdef']]
     for b in T['bg']:
         p.append('<rect width="%d" height="%d" fill="%s"/>' % (W, H, b))
-    p.append('<text x="%d" y="%d" font-size="%.1f" font-weight="600" letter-spacing="%.1f" fill="%s">STONE BY STONE</text>' % (m, ym, 12 * k, 5 * k, T['fg']))
-    p.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2.2"/>' % (m, ym + 14 * k, m + 28 * k, ym + 14 * k, T['kick']))
+    p.append(SBS.inline(m, ym - 2 * k, 27 * k, T['logo'], T['logo2'])[0])
     p += draw(box[0], box[1], box[2], T)
     p.append('<line x1="%d" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2.2"/>' % (m, ye - 4.5 * k, m + 34 * k, ye - 4.5 * k, T['kick']))
     p.append('<text x="%.1f" y="%d" font-size="%.1f" font-weight="600" letter-spacing="%.1f" fill="%s">%s</text>' % (m + 46 * k, ye, 12.5 * k, 4.5 * k, T['kick'], eye))
