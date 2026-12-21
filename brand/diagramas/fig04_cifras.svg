@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350" font-family="Montserrat, Poppins, sans-serif">
+<defs><radialGradient id="j" cx="12%" cy="0%" r="130%"><stop offset="0" stop-color="#0b8a63"/><stop offset=".45" stop-color="#036D4C"/><stop offset="1" stop-color="#023f2d"/></radialGradient></defs>
+<rect width="2400" height="1350" fill="url(#j)"/>
+<circle cx="640" cy="650" r="432" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="542" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="652" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="762" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="872" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="982" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="1092" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="1202" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.4"/>
+<circle cx="640" cy="650" r="262" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="28"/>
+<path d="M640.0,388.0 A262,262 0 1 1 460.6,459.0" fill="none" stroke="#D5B84F" stroke-width="28" stroke-linecap="round"/>
+<text x="640" y="558" text-anchor="middle" font-size="21" font-weight="600" letter-spacing="8" fill="#D5B84F">MÁS DE</text>
+<text x="640" y="708" text-anchor="middle" font-family="Poppins" font-weight="300" font-size="168" fill="#ffffff">88%</text>
+<text x="640" y="768" text-anchor="middle" font-size="21" font-weight="600" letter-spacing="8" fill="#ffffff" fill-opacity=".85">RETENCIÓN</text>
+<text x="640" y="802" text-anchor="middle" font-size="21" font-weight="600" letter-spacing="8" fill="#ffffff" fill-opacity=".85">DE CLIENTES</text>
+<line x1="1180" y1="210" x2="2260" y2="210" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6"/>
+<text x="1180" y="360" font-family="Poppins" font-weight="300" font-size="150" fill="#D5B84F">+100</text>
+<text x="1660" y="298" font-size="22" font-weight="600" letter-spacing="6" fill="#ffffff">PROYECTOS DE IMPLEMENTACIÓN</text>
+<text x="1660" y="340" font-family="Poppins" font-weight="300" font-size="25" fill="#ffffff" fill-opacity=".72">en empresas mexicanas</text>
+<line x1="1180" y1="446" x2="2260" y2="446" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6"/>
+<text x="1180" y="596" font-family="Poppins" font-weight="300" font-size="150" fill="#ffffff">+850</text>
+<text x="1660" y="534" font-size="22" font-weight="600" letter-spacing="6" fill="#ffffff">USUARIOS CONECTADOS A ODOO</text>
+<text x="1660" y="576" font-family="Poppins" font-weight="300" font-size="25" fill="#ffffff" fill-opacity=".72">trabajando sobre la misma información</text>
+<line x1="1180" y1="682" x2="2260" y2="682" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6"/>
+<text x="1180" y="832" font-family="Poppins" font-weight="300" font-size="150" fill="#ffffff">2023</text>
+<text x="1660" y="770" font-size="22" font-weight="600" letter-spacing="6" fill="#ffffff">AÑO DE FUNDACIÓN</text>
+<text x="1660" y="812" font-family="Poppins" font-weight="300" font-size="25" fill="#ffffff" fill-opacity=".72">sin capital externo</text>
+<line x1="1180" y1="918" x2="2260" y2="918" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6"/>
+<rect x="1180" y="962" width="330" height="58" rx="29" fill="#D5B84F" stroke="#D5B84F" stroke-width="2"/>
+<text x="1345" y="998" text-anchor="middle" font-size="18" font-weight="600" letter-spacing="5" fill="#0b0d0c">ODOO GOLD PARTNER</text>
+<rect x="1536" y="962" width="520" height="58" rx="29" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+<text x="1796" y="998" text-anchor="middle" font-size="18" font-weight="600" letter-spacing="5" fill="#ffffff">CERTIFICADOS EN 16 · 17 · 18 · 19</text>
+<text x="140" y="150" font-size="22" font-weight="600" letter-spacing="9" fill="#ffffff">SOBRE PIEDRAS</text>
+<line x1="140" y1="176" x2="196" y2="176" stroke="#D5B84F" stroke-width="3"/>
+<text x="140" y="1218" font-size="20" font-weight="600" letter-spacing="7" fill="#D5B84F">FIG. 04</text>
+<text x="140" y="1262" font-family="Poppins" font-weight="300" font-size="30" fill="#ffffff">Stones Business Group en cifras</text>
+<text x="2260" y="1262" text-anchor="end" font-size="17" font-weight="500" letter-spacing="6" fill="#cfe6dc">STONES BUSINESS GROUP</text>
+</svg>

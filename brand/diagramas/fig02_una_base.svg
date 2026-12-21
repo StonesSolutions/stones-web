@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350" font-family="Montserrat, Poppins, sans-serif">
+<defs></defs>
+<rect width="2400" height="1350" fill="#f6f5f1"/>
+<circle cx="1585" cy="660" r="560" fill="none" stroke="#0b0d0c" stroke-opacity="0.15000000000000002" stroke-width="1.5"/>
+<circle cx="1585" cy="660" r="690" fill="none" stroke="#0b0d0c" stroke-opacity="0.12" stroke-width="1.5"/>
+<circle cx="1585" cy="660" r="830" fill="none" stroke="#0b0d0c" stroke-opacity="0.09" stroke-width="1.5"/>
+<circle cx="1585" cy="660" r="255" fill="none" stroke="#0b0d0c" stroke-opacity=".30" stroke-width="1.6" stroke-dasharray="3 11"/>
+<circle cx="1585" cy="660" r="430" fill="none" stroke="#0b0d0c" stroke-opacity=".55" stroke-width="1.8"/>
+<line x1="1585.0" y1="502.0" x2="1585.0" y2="266.0" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1585.0" cy="405.0" r="6.5" fill="#036D4C"/>
+<circle cx="1585.0" cy="230.0" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1585.0" cy="230.0" r="10" fill="#036D4C"/>
+<text x="1585.0" y="163.0" text-anchor="middle" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">VENTAS</text>
+<line x1="1677.9" y1="532.2" x2="1816.6" y2="341.2" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1734.9" cy="453.7" r="6.5" fill="#036D4C"/>
+<circle cx="1837.7" cy="312.1" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1837.7" cy="312.1" r="10" fill="#036D4C"/>
+<text x="1876.5" y="267.7" text-anchor="start" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">CRM</text>
+<line x1="1735.3" y1="611.2" x2="1959.7" y2="538.2" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1827.5" cy="581.2" r="6.5" fill="#036D4C"/>
+<circle cx="1994.0" cy="527.1" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1994.0" cy="527.1" r="10" fill="#036D4C"/>
+<text x="2056.7" y="515.7" text-anchor="start" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">COMPRAS</text>
+<line x1="1735.3" y1="708.8" x2="1959.7" y2="781.8" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1827.5" cy="738.8" r="6.5" fill="#036D4C"/>
+<circle cx="1994.0" cy="792.9" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1994.0" cy="792.9" r="10" fill="#036D4C"/>
+<text x="2056.7" y="822.3" text-anchor="start" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">INVENTARIO</text>
+<line x1="1677.9" y1="787.8" x2="1816.6" y2="978.8" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1734.9" cy="866.3" r="6.5" fill="#036D4C"/>
+<circle cx="1837.7" cy="1007.9" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1837.7" cy="1007.9" r="10" fill="#036D4C"/>
+<text x="1876.5" y="1070.3" text-anchor="start" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">FABRICACIÓN</text>
+<line x1="1585.0" y1="818.0" x2="1585.0" y2="1054.0" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1585.0" cy="915.0" r="6.5" fill="#036D4C"/>
+<circle cx="1585.0" cy="1090.0" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1585.0" cy="1090.0" r="10" fill="#036D4C"/>
+<text x="1585.0" y="1179.0" text-anchor="middle" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">CONTABILIDAD</text>
+<line x1="1492.1" y1="787.8" x2="1353.4" y2="978.8" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1435.1" cy="866.3" r="6.5" fill="#D5B84F"/>
+<circle cx="1332.3" cy="1007.9" r="38" fill="#D5B84F"/>
+<circle cx="1332.3" cy="1007.9" r="11" fill="#0b0d0c"/>
+<text x="1293.5" y="1070.3" text-anchor="end" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">CFDI 4.0</text>
+<line x1="1434.7" y1="708.8" x2="1210.3" y2="781.8" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1342.5" cy="738.8" r="6.5" fill="#036D4C"/>
+<circle cx="1176.0" cy="792.9" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1176.0" cy="792.9" r="10" fill="#036D4C"/>
+<text x="1113.3" y="822.3" text-anchor="end" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">NÓMINA</text>
+<line x1="1434.7" y1="611.2" x2="1210.3" y2="538.2" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1342.5" cy="581.2" r="6.5" fill="#036D4C"/>
+<circle cx="1176.0" cy="527.1" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1176.0" cy="527.1" r="10" fill="#036D4C"/>
+<text x="1113.3" y="515.7" text-anchor="end" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">PROYECTOS</text>
+<line x1="1492.1" y1="532.2" x2="1353.4" y2="341.2" stroke="#0b0d0c" stroke-opacity=".32" stroke-width="1.6"/>
+<circle cx="1435.1" cy="453.7" r="6.5" fill="#036D4C"/>
+<circle cx="1332.3" cy="312.1" r="34" fill="#f6f5f1" stroke="#0b0d0c" stroke-width="2.6"/>
+<circle cx="1332.3" cy="312.1" r="10" fill="#036D4C"/>
+<text x="1293.5" y="267.7" text-anchor="end" font-size="23" font-weight="600" letter-spacing="6" fill="#0b0d0c">PUNTO DE VENTA</text>
+<circle cx="1585" cy="660" r="150" fill="#036D4C"/>
+<circle cx="1585" cy="660" r="132" fill="none" stroke="#D5B84F" stroke-width="1.6"/>
+<text x="1585" y="626" text-anchor="middle" font-size="19" font-weight="600" letter-spacing="7" fill="#D5B84F">ODOO</text>
+<text x="1585" y="666" text-anchor="middle" font-size="21" font-weight="600" letter-spacing="5" fill="#ffffff">UNA SOLA</text>
+<text x="1585" y="700" text-anchor="middle" font-size="21" font-weight="600" letter-spacing="5" fill="#ffffff">BASE DE DATOS</text>
+<text x="128" y="760" font-family="Poppins" font-weight="300" font-size="430" fill="#036D4C">1</text>
+<line x1="400" y1="560" x2="400" y2="760" stroke="#D5B84F" stroke-width="3"/>
+<text x="436" y="612" font-family="Poppins" font-weight="300" font-size="46" fill="#0b0d0c">base de datos</text>
+<text x="436" y="676" font-family="Poppins" font-weight="300" font-size="46" fill="#0b0d0c">para toda</text>
+<text x="436" y="740" font-family="Poppins" font-weight="300" font-size="46" fill="#0b0d0c">la operación</text>
+<text x="140" y="150" font-size="22" font-weight="600" letter-spacing="9" fill="#0b0d0c">SOBRE PIEDRAS</text>
+<line x1="140" y1="176" x2="196" y2="176" stroke="#036D4C" stroke-width="3"/>
+<text x="140" y="1218" font-size="20" font-weight="600" letter-spacing="7" fill="#036D4C">FIG. 02</text>
+<text x="140" y="1262" font-family="Poppins" font-weight="300" font-size="30" fill="#0b0d0c">Ventas, inventario, fiscal y finanzas hablan entre sí, sin capturar dos veces</text>
+<text x="2260" y="1262" text-anchor="end" font-size="17" font-weight="500" letter-spacing="6" fill="#6b6b6b">STONES BUSINESS GROUP</text>
+</svg>
