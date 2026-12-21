@@ -42,3 +42,16 @@ def cap_height(fname, size):
     bp = BoundsPen(gs)
     gs[f.getBestCmap()[ord('H')]].draw(bp)
     return bp.bounds[3] * size / f['head'].unitsPerEm
+
+
+def glyph(ch, fname, size):
+    """Trazo de un solo caracter con origen en (0, linea base). Devuelve (d, avance)."""
+    f = font(fname)
+    gs, cmap, upm = f.getGlyphSet(), f.getBestCmap(), f['head'].unitsPerEm
+    s = size / upm
+    g = cmap.get(ord(ch))
+    if g is None:
+        return '', size * 0.3
+    pen = SVGPathPen(gs)
+    gs[g].draw(TransformPen(pen, (s, 0, 0, -s, 0, 0)))
+    return pen.getCommands(), gs[g].width * s
