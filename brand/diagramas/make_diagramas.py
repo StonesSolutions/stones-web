@@ -1,4 +1,4 @@
-"""Muestras de diagramas editoriales «Sobre Piedras» (vector, 2400x1350)."""
+"""Muestras de diagramas editoriales «Stone by stone» (vector, 2400x1350)."""
 import math, random, subprocess, os
 
 W, H = 2400, 1350
@@ -19,7 +19,7 @@ def head(extra_defs=''):
 
 def masthead(fig, titulo, color, sub, rule):
     return [
-        '<text x="140" y="150" font-size="22" font-weight="600" letter-spacing="9" fill="%s">SOBRE PIEDRAS</text>' % color,
+        '<text x="140" y="150" font-size="22" font-weight="600" letter-spacing="9" fill="%s">STONE BY STONE</text>' % color,
         '<line x1="140" y1="176" x2="196" y2="176" stroke="%s" stroke-width="3"/>' % rule,
         '<text x="140" y="1218" font-size="20" font-weight="600" letter-spacing="7" fill="%s">FIG. %s</text>' % (rule, fig),
         '<text x="140" y="1262" font-family="Poppins" font-weight="300" font-size="30" fill="%s">%s</text>' % (color, titulo),
