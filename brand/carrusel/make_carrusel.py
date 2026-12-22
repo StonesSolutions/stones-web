@@ -19,7 +19,7 @@ SLIDES = [
     ('jade', 'MARTES', 'Caso de éxito', None, ['Cómo una empresa ordena su operación:', 'de dónde partió, qué decidió y qué cambió.'], 'd_caso'),
     ('ink', 'MIÉRCOLES', 'Fiscal y laboral', None, ['SAT, IMSS, CFDI 4.0 y nómina,', 'explicados para quien dirige.'], 'd_fiscal'),
     ('ivory', 'JUEVES', 'Preguntas frecuentes', None, ['Precio, tiempos, licencias y cómo elegir partner:', 'las dudas de siempre, con respuesta clara.'], 'd_preg'),
-    ('ink', 'VIERNES', 'Método y negocio', None, ['Una semana, la metodología Step by Step.', 'La siguiente, tips de gestión, control y procesos.'], 'd_sbs'),
+    ('ink', 'VIERNES', 'Método y negocio', None, ['Una semana, la metodología STEP BY STEP.', 'La siguiente, tips de gestión, control y procesos.'], 'd_sbs'),
     ('jade', 'SÁBADO', 'Dato curioso', None, ['Un dato sobre ERP y operación que cambia', 'cómo ves tu negocio, con su fuente.'], 'd_dato'),
     ('ink', 'DOMINGO', 'Consejo del consultor', None, ['Recomendaciones de quienes implementan:', 'los errores comunes y cómo evitarlos.'], 'd_consejo'),
     ('ivory', 'TODOS LOS DÍAS', 'Léelo en', 'stones.mx/blog', ['Una edición nueva cada día.', 'Síguenos para no perderte ninguna.'], 'd_tips'),

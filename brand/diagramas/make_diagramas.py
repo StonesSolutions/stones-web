@@ -102,7 +102,7 @@ def fig01():
         p.append('<circle cx="%.1f" cy="%.1f" r="4.5" fill="%s"/>' % (lx - 16, ly, GOLD))
         p.append('<text x="%.1f" y="%.1f" text-anchor="end" font-size="23" font-weight="600" letter-spacing="6" fill="#ffffff">%s</text>' % (lx - 116, ly - 3, pasos[i][0]))
         p.append('<text x="%.1f" y="%.1f" text-anchor="end" font-family="Poppins" font-weight="300" font-size="21" fill="%s">%s</text>' % (lx - 116, ly + 29, SILVER, pasos[i][1]))
-    p += masthead('01', 'Metodología Step by Step: cinco pasos, una salida en vivo por etapas', '#ffffff', SILVER, GOLD)
+    p += masthead('01', 'Metodología STEP BY STEP: cinco pasos, una salida en vivo por etapas', '#ffffff', SILVER, GOLD)
     save('fig01_step_by_step', p)
 
 
