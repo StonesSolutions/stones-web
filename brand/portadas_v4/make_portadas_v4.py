@@ -1,9 +1,10 @@
-"""Portadas por seccion de «SBS · Stone by Stone» en la linea de diagramas (v4).
+"""Portadas por seccion de «Punta de Lanza» en la linea de diagramas (v4).
 Salida: portada_<slug>_1200x630.png (2400x1260 reales) y portada_<slug>_1080x1080.jpg (2160x2160 reales)."""
 import math, os, subprocess, sys
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sbs_logo'))
 import sbs_logo as SBS
+import pdl_logo as PDL
 
 JADE, GOLD, SILVER, INK, IVORY = '#036D4C', '#D5B84F', '#A4A4A4', '#0b0d0c', '#f6f5f1'
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -32,18 +33,7 @@ def pol(cx, cy, r, deg):
 
 
 def d_bienvenida(cx, cy, R, T):
-    p = []
-    for k in range(1, 8):
-        p.append('<circle cx="%.1f" cy="%.1f" r="%.1f" %s/>' % (cx, cy, R * (0.16 + 0.12 * k), S(T, 1.5)))
-    p.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="none" stroke="%s" stroke-width="2.2"/>' % (cx, cy, R * 0.2, T['acc']))
-    p.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (cx, cy, R * 0.11, T['solid']))
-    x, y = pol(cx, cy, R * 0.64, -42)
-    p.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, R * 0.045, T['acc']))
-    x, y = pol(cx, cy, R * 0.88, 148)
-    p.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, R * 0.06, T['solid']))
-    x, y = pol(cx, cy, R * 0.4, 70)
-    p.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, y, R * 0.032, T['fg']))
-    return p
+    return [PDL.sello(cx, cy, 2 * R * 0.98, T['fg'], T['acc'])]
 
 
 def d_tip(cx, cy, R, T):
@@ -196,7 +186,7 @@ def d_tips(cx, cy, R, T):
 
 
 CATS = [
-    ('bienvenida', 'BIENVENIDA', 'Nace SBS,', 'el blog de Stones.', 'ink', d_bienvenida),
+    ('bienvenida', 'BIENVENIDA', 'Nace Punta de Lanza,', 'el blog de Stones.', 'ink', d_bienvenida),
     ('tip-odoo', 'TIP ODOO', 'Saca más provecho', 'a tu Odoo.', 'ivory', d_tip),
     ('caso-de-exito', 'CASO DE ÉXITO', 'Casos reales,', 'resultados reales.', 'jade', d_caso),
     ('fiscal-laboral', 'FISCAL Y LABORAL', 'Lo que tu empresa', 'debe saber.', 'ink', d_fiscal),
@@ -221,7 +211,7 @@ def cover(slug, eye, l1, l2, theme, draw, sq):
          '<defs>%s</defs>' % T['bgdef']]
     for b in T['bg']:
         p.append('<rect width="%d" height="%d" fill="%s"/>' % (W, H, b))
-    p.append(SBS.inline(m, ym - 2 * k, 27 * k, T['logo'], T['logo2'])[0])
+    p.append(PDL.linea_izq(m, ym - 2 * k, 14.5 * k, T['logo'], T['logo2'])[0])
     p += draw(box[0], box[1], box[2], T)
     p.append('<line x1="%d" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2.2"/>' % (m, ye - 4.5 * k, m + 34 * k, ye - 4.5 * k, T['kick']))
     p.append('<text x="%.1f" y="%d" font-size="%.1f" font-weight="600" letter-spacing="%.1f" fill="%s">%s</text>' % (m + 46 * k, ye, 12.5 * k, 4.5 * k, T['kick'], eye))

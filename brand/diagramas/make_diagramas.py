@@ -3,6 +3,7 @@ import math, random, subprocess, os
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sbs_logo'))
 import sbs_logo as SBS
+import pdl_logo as PDL
 
 W, H = 2400, 1350
 JADE, GOLD, SILVER, INK, IVORY = '#036D4C', '#D5B84F', '#A4A4A4', '#0b0d0c', '#f6f5f1'
@@ -22,7 +23,7 @@ def head(extra_defs=''):
 
 def masthead(fig, titulo, color, sub, rule):
     return [
-        SBS.inline(140, 150, 50, color, rule)[0],
+        PDL.linea_izq(140, 150, 23, color, rule)[0],
         '<text x="140" y="1218" font-size="20" font-weight="600" letter-spacing="7" fill="%s">FIG. %s</text>' % (rule, fig),
         '<text x="140" y="1262" font-family="Poppins" font-weight="300" font-size="30" fill="%s">%s</text>' % (color, titulo),
         '<text x="2260" y="1262" text-anchor="end" font-size="17" font-weight="500" letter-spacing="6" fill="%s">STONES BUSINESS GROUP</text>' % sub,
