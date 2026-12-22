@@ -186,7 +186,7 @@ def d_tips(cx, cy, R, T):
 
 
 CATS = [
-    ('bienvenida', 'BIENVENIDA', 'Nace Punta de Lanza,', 'el blog de Stones.', 'ink', d_bienvenida),
+    ('bienvenida', 'BIENVENIDA', 'Nace PUNTA DE LANZA,', 'el blog de Stones.', 'ink', d_bienvenida),
     ('tip-odoo', 'TIP ODOO', 'Saca más provecho', 'a tu Odoo.', 'ivory', d_tip),
     ('caso-de-exito', 'CASO DE ÉXITO', 'Casos reales,', 'resultados reales.', 'jade', d_caso),
     ('fiscal-laboral', 'FISCAL Y LABORAL', 'Lo que tu empresa', 'debe saber.', 'ink', d_fiscal),
