@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PUNTA DE LANZA · corto 3D</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('marca/Poppins-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'Poppins'; src: url('marca/Poppins-Light.ttf') format('truetype'); font-weight: 300; }
+  @font-face { font-family: 'Poppins'; src: url('marca/Poppins-Medium.ttf') format('truetype'); font-weight: 500; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 0; right: 0; top: 968px; text-align: center;
+    font: 700 46px/1.1 'Cap', sans-serif; color: #fff; letter-spacing: -0.3px;
+    text-shadow: 0 0 2px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.25);
+    -webkit-text-stroke: 0.6px rgba(0,0,0,.25);
+  }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  /* Stones: cabecera de PUNTA DE LANZA y tarjeta de cierre */
+  #pdl { position: absolute; left: 66px; top: 157px; height: 48px; padding: 0 16px; border-radius: 24px; background: rgba(2,58,41,.94); display: flex; align-items: center; }
+  #pdl img { height: 31px; display: block; }
+  #fin { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    background: radial-gradient(ellipse 130% 60% at 50% 40%, #058058 0%, #036D4C 26%, #023b2a 60%, #000f0a 100%); }
+  #fin img { width: 290px; height: 290px; margin-top: -150px; }
+  #fin p { margin: 44px 0 0; font: 300 34px/1 'Poppins', sans-serif; }
+  #fin span { margin-top: 34px; font: 500 15px/1 'Poppins', sans-serif; letter-spacing: .4em; color: #A4A4A4; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="fade"></div><div id="cap"></div>
+  <div id="pdl"><img id="ipdl" src="marca/pdl_linea_claro.svg" alt=""></div>
+  <div id="fin"><img id="isello" src="marca/pdl_sello_claro.svg" alt=""><p>Léelo en stones.mx/blog</p><span>STONES BUSINESS GROUP</span></div>
+</div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+<script type="module">
+  // Stones: la cabecera se queda sobre la imagen y al terminar la voz entra la tarjeta de cierre
+  import { CIERRE } from './src/shots.js';
+  const fin = document.getElementById('fin'), pdl = document.getElementById('pdl'), cap = document.getElementById('cap');
+  const base = window.renderAt;
+  window.renderAt = (t) => { const r = base(t); const k = Math.min(1, Math.max(0, (t - CIERRE) / .4)); fin.style.opacity = k; pdl.style.opacity = 1 - k; if (k > 0) cap.textContent = ''; return r; };
+  const imgs = [document.getElementById('ipdl'), document.getElementById('isello')];
+  window.ready = Promise.all([window.ready, document.fonts.load("300 34px Poppins"), document.fonts.load("500 15px Poppins"), document.fonts.load("700 46px Cap"), ...imgs.map(i => i.decode().catch(() => null))]).then(() => true);
+</script>
+</body>
+</html>

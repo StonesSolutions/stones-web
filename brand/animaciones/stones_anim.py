@@ -13,14 +13,22 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KIT = Path(os.environ.get('ANIM_KIT', '/home/claude/ext/claude-animation-skills/kit'))
+def _motor():
+    if os.environ.get('ANIM_KIT'):
+        return Path(os.environ['ANIM_KIT'])
+    opciones = (HERE / 'motor' / 'claude-animation-skills' / 'kit', Path('/home/claude/ext/claude-animation-skills/kit'))
+    return next((c for c in opciones if (c / 'anim.py').exists()), opciones[0])
+
+
+KIT = _motor()
 ASSETS = HERE / 'assets'
 if not (KIT / 'anim.py').exists():
-    sys.exit(f'no encuentro el motor en {KIT}: clona claude-animation-skills y define ANIM_KIT')
+    sys.exit(f'no encuentro el motor en {KIT}: corre primero  bash instalar.sh  (o define ANIM_KIT)')
 sys.path.insert(0, str(KIT))
 import anim  # noqa: E402
 
-for chrome in ('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'):
+for chrome in ('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+               '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'):
     if 'HYPERFRAMES_BROWSER_PATH' not in os.environ and os.path.exists(chrome):
         os.environ['HYPERFRAMES_BROWSER_PATH'] = chrome
 

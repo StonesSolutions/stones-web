@@ -1,0 +1,7 @@
+{
+  "seccion": "Tip Odoo",
+  "title": "Odoo,", "subtitle": "capa por capa",
+  "labels": [["Ventas", "cotiza, vende y cobra"], ["Inventario", "existencias al día"], ["Compras", "pide lo que falta"],
+             ["Fabricación", "órdenes y costos"], ["Contabilidad", "CFDI 4.0 y cierre"], ["Una sola base", "todo sale de aquí"]],
+  "hold": 1.2
+}

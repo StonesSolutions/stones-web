@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- CAPAS: un bloque de placas 3D que se separa capa por capa, cada una con su rotulo (modulos sobre una sola base).
+     Identidad Stones / PUNTA DE LANZA. Reescrito a partir de /breakdown de claude-animation-skills (Artem Novitckii, MIT):
+     conserva sus ayudas de geometria y el sistema de rotulos; el objeto (antes un telefono) es nuevo. -->
+<style>
+@font-face{font-family:'Poppins';font-weight:300;src:url(brand/Poppins-Light.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:400;src:url(brand/Poppins-Regular.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:500;src:url(brand/Poppins-Medium.ttf) format('truetype')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#010d09}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff;
+  background:radial-gradient(ellipse 85% 52% at 40% 47%,#0b6f50 0%,#04402e 42%,#021c14 72%,#010b08 100%)}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#pdl{position:absolute;left:108px;top:246px;height:56px}
+#sec{position:absolute;right:110px;top:266px;font:500 21px/1 'Poppins';letter-spacing:.3em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+#hair{position:absolute;left:110px;top:330px;width:860px;height:1px;background:rgba(255,255,255,.22)}
+#hd{position:absolute;left:112px;top:368px;font:300 44px/1.15 'Poppins';letter-spacing:-.01em;color:#fff;white-space:nowrap}
+#hd span{color:#A4A4A4}
+svg{position:absolute;left:0;top:0}
+.lb{position:absolute;left:0;top:0;width:290px;opacity:0}
+.lb .n{font:500 21px 'Poppins';color:var(--accent);letter-spacing:.2em}
+.lb .t{margin-top:4px;font:500 31px/1.08 'Poppins';color:#fff;letter-spacing:-.01em}
+.lb .s{margin-top:6px;font:400 20px/1.2 'Poppins';color:#A4A4A4}
+#firma{position:absolute;left:112px;top:1456px;font:500 19px/1 'Poppins';letter-spacing:.32em;color:#A4A4A4;white-space:nowrap}
+#url{position:absolute;right:110px;top:1456px;font:400 19px/1 'Poppins';letter-spacing:.12em;color:#A4A4A4;white-space:nowrap}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<img id="pdl" src="brand/pdl_linea_claro.svg" alt="">
+<div id="sec"></div>
+<div id="hair"></div>
+<div id="hd"><b id="hdt" style="font-weight:300"></b> <span id="hds"></span></div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" id="leads"></svg>
+<div id="labels"></div>
+<div id="firma"></div>
+<div id="url"></div>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const SPEC = __SPEC__;
+const $ = (id) => document.getElementById(id);
+document.documentElement.style.setProperty('--accent', SPEC.accent);
+$('hdt').textContent = SPEC.title;
+$('hds').textContent = SPEC.subtitle;
+$('sec').textContent = SPEC.seccion || '';
+$('firma').textContent = SPEC.firma || '';
+$('url').textContent = SPEC.url || '';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let built; window.__hf.buildReady.capas = new Promise((r) => { built = r; });
+await Promise.all([document.fonts.load('500 31px Poppins'), document.fonts.load('400 20px Poppins'), document.fonts.load('300 44px Poppins')]);
+const W = 1080, H = 1920;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const inOut3 = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = .8;
+const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(-6, 12, 8); scene.add(key);
+const rim = new THREE.DirectionalLight(0xf3e2a8, 1.1); rim.position.set(8, 4, -6); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xe8fff5, 0x04140e, .5));
+const camera = new THREE.PerspectiveCamera(26, W / H, .5, 200);
+camera.setViewOffset(W, H, 150, 0, W, H);
+
+// ------------------------------------------------------------ ayudas de geometria (del original)
+const PW = 4.3, PL = 4.3, PR = .6;            // ancho, largo y radio de esquina de cada placa
+function rrShape(w, l, r) {
+  const s = new THREE.Shape();
+  const x = -w / 2, y = -l / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  s.lineTo(x + w, y + l - r); s.absarc(x + w - r, y + l - r, r, 0, Math.PI / 2);
+  s.lineTo(x + r, y + l); s.absarc(x + r, y + l - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  return s;
+}
+function slab(w, l, r, t, mat, bevel = .03) {
+  const g = new THREE.ExtrudeGeometry(rrShape(w, l, r), { depth: t, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel * .8, bevelSegments: 4, curveSegments: 24 });
+  g.rotateX(-Math.PI / 2);            // se extruye hacia arriba (+y)
+  return new THREE.Mesh(g, mat);
+}
+function faceUV(mesh, w, l) {          // uv plano en la cara superior, para que una textura cubra la placa
+  const g = mesh.geometry, p = g.attributes.position, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / w + .5; uv[i * 2 + 1] = -p.getZ(i) / l + .5; }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+const tex = (cw, ch, draw) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; draw(c.getContext('2d'), cw, ch); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+// ------------------------------------------------------------ las capas: 0 es la base, 5 la de arriba
+const JADE = '#036D4C', ORO = '#D5B84F', PLATA = '#A4A4A4', MARFIL = '#f2f0ea', NEGRO = '#0c1512';
+// dibujo de la cara de cada placa: un motivo sobrio distinto por modulo (lineas, reticula, puntos, barras, anillos)
+const MOTIVOS = [
+  (x, w, h) => { x.fillStyle = JADE; x.fillRect(0, 0, w, h); x.strokeStyle = ORO; x.lineWidth = 5; for (const r of [150, 108, 66]) { x.beginPath(); x.arc(w / 2, h / 2, r, 0, 7); x.stroke(); } x.fillStyle = ORO; x.beginPath(); x.arc(w / 2, h / 2, 22, 0, 7); x.fill(); },
+  (x, w, h) => { x.fillStyle = '#b9bbb9'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(3,109,76,.7)'; x.lineWidth = 4; for (let i = 0; i < 7; i++) { const y = 96 + i * 54; x.beginPath(); x.moveTo(90, y); x.lineTo(w - 90 - (i % 3) * 70, y); x.stroke(); } },
+  (x, w, h) => { x.fillStyle = MARFIL; x.fillRect(0, 0, w, h); x.fillStyle = JADE; for (let i = 0; i < 6; i++) { const bh = 70 + ((i * 53) % 5) * 44; x.fillRect(96 + i * 56, h - 100 - bh, 30, bh); } },
+  (x, w, h) => { x.fillStyle = NEGRO; x.fillRect(0, 0, w, h); x.fillStyle = ORO; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { x.globalAlpha = (i + j) % 3 ? .35 : 1; x.beginPath(); x.arc(106 + i * 60, 106 + j * 60, 7, 0, 7); x.fill(); } x.globalAlpha = 1; },
+  (x, w, h) => { x.fillStyle = '#c4c6c4'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(12,21,18,.55)'; x.lineWidth = 3; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) x.strokeRect(92 + i * 68, 92 + j * 68, 46, 46); },
+  (x, w, h) => { x.fillStyle = MARFIL; x.fillRect(0, 0, w, h); x.strokeStyle = ORO; x.lineWidth = 6; x.lineJoin = 'round'; x.beginPath(); x.moveTo(90, h - 130); x.lineTo(190, h - 190); x.lineTo(270, h - 160); x.lineTo(350, h - 290); x.lineTo(w - 90, h - 380); x.stroke(); x.fillStyle = ORO; x.beginPath(); x.arc(w - 90, h - 380, 13, 0, 7); x.fill(); },
+];
+const CUERPO = [
+  new THREE.MeshPhysicalMaterial({ color: 0x02563c, roughness: .5, metalness: .2, clearcoat: .45, clearcoatRoughness: .4, envMapIntensity: .7 }),
+  new THREE.MeshStandardMaterial({ color: 0xA4A4A4, metalness: 1, roughness: .34 }),
+  new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: .62, metalness: 0 }),
+  new THREE.MeshPhysicalMaterial({ color: 0x0c1512, roughness: .3, metalness: .35, clearcoat: .8, clearcoatRoughness: .3 }),
+  new THREE.MeshStandardMaterial({ color: 0xA4A4A4, metalness: 1, roughness: .34 }),
+  new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: .62, metalness: 0 }),
+];
+const GROSOR = [.42, .2, .2, .2, .2, .2];
+const SEP = 1.12;                              // separacion entre capas ya desarmado
+const parts = [];
+const Y0 = [];
+let alto = 0;
+for (let i = 0; i < 6; i++) {
+  const g = new THREE.Group(); g.userData.y1 = i * SEP; parts.push(g); Y0.push(alto);
+  const w = i === 0 ? PW + .22 : PW, l = i === 0 ? PL + .22 : PL;
+  g.add(slab(w, l, PR, GROSOR[i], CUERPO[i]));
+  const cara = slab(w - .34, l - .34, PR - .14, .012, new THREE.MeshStandardMaterial({ color: 0xffffff, map: tex(512, 512, MOTIVOS[i]), roughness: .5, metalness: .1 }), 0);
+  faceUV(cara, w - .34, l - .34); cara.position.y = GROSOR[i] + .026; g.add(cara);
+  alto += GROSOR[i] + .05;
+}
+const ORDER = [5, 4, 3, 2, 1, 0];              // la capa de arriba sale primero
+const bloque = new THREE.Group();
+parts.forEach(p => bloque.add(p));
+scene.add(bloque);
+
+// ------------------------------------------------------------ rotulos (la ficha los da de arriba hacia abajo)
+const L = SPEC.labels.map((lb, i) => [lb[0], lb[1] || '', 5 - i, [PW / 2 - .02, GROSOR[5 - i] * .6, .55]]).filter(l => l[0]);
+const LX = 664; let LY = L.map((_, i) => 470 + i * 150);
+const leads = $('leads'), lab = $('labels');
+const NS = 'http://www.w3.org/2000/svg';
+const lineEls = [], dotEls = [], labEls = [];
+L.forEach(([t, s], i) => {
+  const ln = document.createElementNS(NS, 'polyline'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', 'rgba(255,255,255,.7)'); ln.setAttribute('stroke-width', '2'); ln.setAttribute('opacity', 0);
+  const dt = document.createElementNS(NS, 'circle'); dt.setAttribute('r', 6); dt.setAttribute('fill', SPEC.accent); dt.setAttribute('opacity', 0);
+  leads.appendChild(ln); leads.appendChild(dt); lineEls.push(ln); dotEls.push(dt);
+  const d = document.createElement('div'); d.className = 'lb';
+  for (const [cls, txt] of [['n', ''], ['t', t], ['s', s]]) { const e = document.createElement('div'); e.className = cls; e.textContent = txt; d.appendChild(e); }
+  lab.appendChild(d); labEls.push(d);
+});
+const v = new THREE.Vector3();
+const proj = (obj, p) => { v.set(p[0], p[1], p[2]); obj.localToWorld(v); v.project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
+
+// ------------------------------------------------------------ tiempo
+const DUR = 4.2, T_EX = .45, T_EXD = 1.25, T_LB = 1.05;
+function renderAt(t) {
+  parts.forEach((p, i) => {
+    const k = ORDER.indexOf(i);
+    const e = inOut3(clamp((t - T_EX - k * .07) / T_EXD, 0, 1));
+    p.position.y = Y0[i] + (p.userData.y1 - Y0[i]) * e;
+  });
+  // giro lento y un leve flotar
+  bloque.rotation.y = THREE.MathUtils.degToRad(-40 + 12 * smooth(0, DUR, t));
+  bloque.rotation.x = THREE.MathUtils.degToRad(1.6 * Math.sin(t * 1.3));
+  bloque.position.y = .05 * Math.sin(t * 1.7);
+  const ex = smooth(T_EX, T_EX + T_EXD + .3, t);
+  const look = new THREE.Vector3(0, .9 + 2.0 * ex, 0);
+  const dist = 40 + 10 * ex, el = THREE.MathUtils.degToRad(30 - 8 * ex);
+  camera.position.set(look.x + dist * Math.cos(el) * .22, look.y + dist * Math.sin(el), look.z + dist * Math.cos(el));
+  camera.lookAt(look.x, look.y, look.z);
+  camera.updateMatrixWorld(); bloque.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  // guias: punto en la capa -> codo -> rotulo
+  L.forEach(([tt, s, pi, anchor], i) => {
+    const a = smooth(T_LB + i * .13, T_LB + i * .13 + .3, t);
+    const [ax, ay] = proj(parts[pi], anchor);
+    const ex2 = LX, ey = LY[i];
+    const mx = Math.max(ax + 36, ex2 - 80);
+    const segs = [Math.hypot(mx - ax, ey - ay), ex2 - mx];
+    let rem = a * (segs[0] + segs[1]);
+    const out = [[ax, ay]];
+    if (rem <= segs[0]) out.push([ax + (mx - ax) * rem / segs[0], ay + (ey - ay) * rem / segs[0]]);
+    else { out.push([mx, ey]); rem -= segs[0]; out.push([mx + rem, ey]); }
+    lineEls[i].setAttribute('points', out.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
+    lineEls[i].setAttribute('opacity', a > 0 ? .85 : 0);
+    dotEls[i].setAttribute('cx', ax); dotEls[i].setAttribute('cy', ay); dotEls[i].setAttribute('opacity', a > 0 ? 1 : 0);
+    const la = smooth(T_LB + i * .13 + .18, T_LB + i * .13 + .45, t);
+    labEls[i].style.opacity = la;
+    labEls[i].style.transform = `translate(${LX + 20 + 18 * (1 - la)}px,${LY[i] - 34}px)`;
+  });
+}
+renderAt(3.4);
+{ // acomoda los rotulos en una columna, en el orden en que se ven las capas
+  const ys = L.map(([tt, ss, pi, anchor]) => proj(parts[pi], anchor)[1]);
+  const order = ys.map((y, i) => [y, i]).sort((a, b) => a[0] - b[0]);
+  let prev = -1e9; const GAP = 142; const out = [];
+  order.forEach(([y, i]) => { const yy = Math.max(y, prev + GAP); out[i] = yy; prev = yy; });
+  const over = Math.max(0, prev - 1370); LY = out.map(y => Math.max(520, y - over));
+  order.forEach(([y, i], k) => { labEls[i].querySelector('.n').textContent = String(k + 1).padStart(2, '0'); });
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+built(true);
+</script>
+</div>
+</body></html>
