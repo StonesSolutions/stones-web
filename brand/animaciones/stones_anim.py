@@ -32,7 +32,7 @@ for chrome in ('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium
     if 'HYPERFRAMES_BROWSER_PATH' not in os.environ and os.path.exists(chrome):
         os.environ['HYPERFRAMES_BROWSER_PATH'] = chrome
 
-MARCA = {'tema': 'jade', 'seccion': '', 'firma': 'STONES BUSINESS GROUP', 'url': 'stones.mx/blog'}
+MARCA = {'tema': 'jade', 'seccion': '', 'firma': 'STONES BUSINESS GROUP', 'url': 'www.stones.mx/blog'}
 TEMAS = ('jade', 'negro', 'marfil')
 
 

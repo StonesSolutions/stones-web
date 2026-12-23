@@ -22,7 +22,7 @@ SLIDES = [
     ('ink', 'VIERNES', 'Método y negocio', None, ['Una semana, la metodología STEP BY STEP.', 'La siguiente, tips de gestión, control y procesos.'], 'd_sbs'),
     ('jade', 'SÁBADO', 'Dato curioso', None, ['Un dato sobre ERP y operación que cambia', 'cómo ves tu negocio, con su fuente.'], 'd_dato'),
     ('ink', 'DOMINGO', 'Consejo del consultor', None, ['Recomendaciones de quienes implementan:', 'los errores comunes y cómo evitarlos.'], 'd_consejo'),
-    ('ivory', 'TODOS LOS DÍAS', 'Léelo en', 'stones.mx/blog', ['Una edición nueva cada día.', 'Síguenos para no perderte ninguna.'], 'd_tips'),
+    ('ivory', 'TODOS LOS DÍAS', 'Léelo en', 'www.stones.mx/blog', ['Una edición nueva cada día.', 'Síguenos para no perderte ninguna.'], 'd_tips'),
 ]
 
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')

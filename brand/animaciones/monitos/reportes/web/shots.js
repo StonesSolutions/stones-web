@@ -193,7 +193,7 @@ SHOTS.push({ start: 25.26, end: 31.6, tr: 'cut', draw(ctx, lt, t) {
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     const s = 430 * (.92 + .08 * easeOut(fin));
     if (IMG.sello) ctx.drawImage(IMG.sello, 540 - s / 2, 700 - s / 2, s, s);
-    text(ctx, 'Léelo en stones.mx/blog', 540, 1030, 50, '#fff', INK, 0, 'Poppins', 300);
+    text(ctx, 'Léelo en www.stones.mx/blog', 540, 1030, 50, '#fff', INK, 0, 'Poppins', 300);
     ctx.letterSpacing = '9px'; text(ctx, 'STONES BUSINESS GROUP', 544, 1120, 23, PLATA, INK, 0, 'Poppins', 500); ctx.letterSpacing = '0px';
     ctx.restore();
   }

@@ -423,7 +423,7 @@ def scene_cta(ctx, t):
     headline(ctx, [('Todos los días.', 1)], 540, 1138, 57, t, T5 + 1.45, WHITE, GOLD)
     bp = e_back(prog(t, T5 + 1.9, 0.5))
     if bp > 0:
-        s = 'Léelo en stones.mx/blog'
+        s = 'Léelo en www.stones.mx/blog'
         tw = twidth(ctx, s, 'M', 36); bw = (tw + 150) * (0.85 + 0.15 * bp); bh = 94.0; x0 = 540 - bw / 2.0; y0 = 1218.0
         a = min(bp, 1)
         rrect(ctx, x0, y0, bw, bh, 47); src(ctx, GOLD, a); ctx.fill()
