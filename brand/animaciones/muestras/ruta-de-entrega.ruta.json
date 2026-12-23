@@ -1,0 +1,9 @@
+{
+  "seccion": "Logística",
+  "destination": "Centro de distribución",
+  "minutes": 18, "distance": 12.4, "unit": "km",
+  "places": ["Zona industrial", "Parque Norte", "Mercado", "Alameda", "Río"],
+  "llegada": "Entregado",
+  "url": "Ejemplo ilustrativo",
+  "hold": 1.0
+}

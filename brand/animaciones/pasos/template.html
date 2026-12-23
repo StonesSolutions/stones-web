@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- PASOS: escalones de linea fina que suben uno por uno y un punto dorado que los sube; arriba, la orbita y la segunda frase.
+     Identidad Stones / PUNTA DE LANZA. Adaptado de /minimalistic-graphics de claude-animation-skills (Artem Novitckii, MIT). -->
+<style>
+@font-face{font-family:'Poppins';font-weight:300;src:url(brand/Poppins-Light.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:300;font-style:italic;src:url(brand/Poppins-LightItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:400;src:url(brand/Poppins-Regular.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:500;src:url(brand/Poppins-Medium.ttf) format('truetype')}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--fg:#fff;--mute:#A4A4A4;--acc:#D5B84F;--trazo:rgba(255,255,255,.86);--suave:rgba(255,255,255,.5);--punto:#D5B84F;--hair:rgba(255,255,255,.22);
+  --fondo:radial-gradient(ellipse 140% 62% at 50% 30%,#058058 0%,#036D4C 24%,#023b2a 58%,#000f0a 100%)}
+.negro{--fondo:radial-gradient(ellipse 120% 55% at 50% 34%,#07402f 0%,#021a13 46%,#000 100%)}
+.marfil{--fg:#0f1512;--mute:#6b736e;--acc:#036D4C;--trazo:#036D4C;--suave:rgba(3,109,76,.55);--punto:#D5B84F;--hair:rgba(3,109,76,.28);--fondo:#f6f5f1}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--fondo);color:var(--fg);font-family:'Poppins',sans-serif}
+#pdl{position:absolute;left:108px;top:246px;height:56px}
+#sec{position:absolute;right:110px;top:266px;font:500 21px/1 'Poppins';letter-spacing:.3em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+#hair{position:absolute;left:110px;top:330px;width:860px;height:1px;background:var(--hair)}
+.cap{position:absolute;left:110px;width:860px;top:390px;text-align:left;font:300 52px/1.2 'Poppins';color:var(--fg);letter-spacing:-.01em;white-space:nowrap}
+.cap em{font-style:italic;color:var(--acc)}
+svg{position:absolute;left:0;top:0}
+#bars{stroke:var(--trazo)} #piso{stroke:var(--suave)} #orbit{stroke:var(--acc)} #ring{stroke:var(--suave)} #sparks{fill:var(--acc)} #ball{fill:var(--punto)} #pulse{stroke:var(--punto)}
+.nn{font:500 20px 'Poppins';letter-spacing:.14em;fill:var(--mute)}
+#meta{font:500 20px 'Poppins';letter-spacing:.3em;fill:var(--acc)}
+#firma{position:absolute;left:112px;top:1456px;font:500 19px/1 'Poppins';letter-spacing:.32em;color:var(--mute);white-space:nowrap}
+#url{position:absolute;right:110px;top:1456px;font:400 19px/1 'Poppins';letter-spacing:.12em;color:var(--mute);white-space:nowrap}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<img id="pdl" alt="">
+<div id="sec"></div>
+<div id="hair"></div>
+<div class="cap" id="c1"></div>
+<div class="cap" id="c2" style="visibility:hidden"></div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <mask id="om" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <circle id="omc" r="124" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="780" stroke-dashoffset="780"/>
+    </mask>
+    <mask id="em" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <ellipse id="emc" rx="170" ry="38" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="860" stroke-dashoffset="860"/>
+    </mask>
+  </defs>
+  <line id="piso" x1="112" y1="1380" x2="112" y2="1380" stroke-width="2"/>
+  <g id="bars" fill="none" stroke-width="2.6"></g>
+  <g id="nums"></g>
+  <circle id="orbit" r="124" fill="none" stroke-width="2" stroke-dasharray="5 9" mask="url(#om)"/>
+  <ellipse id="ring" rx="170" ry="38" fill="none" stroke-width="2" mask="url(#em)"/>
+  <g id="sparks"></g>
+  <text id="meta" text-anchor="end" opacity="0"></text>
+  <circle id="pulse" cx="0" cy="0" r="34" fill="none" stroke-width="3" opacity="0"/>
+  <circle id="ball" cx="0" cy="0" r="29"/>
+</svg>
+<div id="firma"></div>
+<div id="url"></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+const SPEC = __SPEC__;
+const NS = 'http://www.w3.org/2000/svg';
+const gsap = window.gsap;
+const tl = gsap.timeline({ paused: true });
+const $ = (id) => document.getElementById(id);
+const claro = SPEC.tema === 'marfil';
+if (SPEC.tema !== 'jade') document.documentElement.classList.add(SPEC.tema);
+$('pdl').src = claro ? 'brand/pdl_linea_jade.svg' : 'brand/pdl_linea_claro.svg';
+$('sec').textContent = SPEC.seccion || '';
+$('firma').textContent = SPEC.firma || '';
+$('url').textContent = SPEC.url || '';
+// una frase con *asteriscos* resalta esa parte en cursiva dorada (se arma con nodos, sin HTML de la ficha)
+function frase(el, txt) {
+  el.textContent = '';
+  String(txt).split('*').forEach((trozo, i) => {
+    if (!trozo) return;
+    if (i % 2) { const e = document.createElement('em'); e.textContent = trozo; el.appendChild(e); }
+    else el.appendChild(document.createTextNode(trozo));
+  });
+}
+const lines = SPEC.lines.length ? SPEC.lines : [''];
+frase($('c1'), lines[0]);
+frase($('c2'), lines[1] || lines[0]);
+// N escalones entre x 130 y 950, de pie sobre el piso (y 1380); el mas bajo llega a y 1250 y el mas alto a y 700
+const N = SPEC.steps, LX = 120, RX = 890, PISO = 1380, YB = 1250, YT = 700;
+const BW = Math.min(124, (RX - LX) / N * .77);
+const pitch = (RX - LX - BW) / (N - 1);
+const BX = [...Array(N)].map((_, k) => LX + BW / 2 + k * pitch);
+const TOP = [...Array(N)].map((_, k) => YB - k * ((YB - YT) / (N - 1)));
+const R = 29;
+const OX = BX[N - 1], OY = TOP[N - 1] - R;                 // el remate ocurre sobre el ultimo escalon
+const bars = $('bars'), nums = $('nums');
+BX.forEach((x, k) => {
+  const r = document.createElementNS(NS, 'rect');
+  r.id = 'b' + k; r.setAttribute('x', (x - BW / 2).toFixed(1)); r.setAttribute('y', PISO);
+  r.setAttribute('width', BW.toFixed(1)); r.setAttribute('height', 0); bars.appendChild(r);
+  const t = document.createElementNS(NS, 'text');
+  t.id = 'n' + k; t.setAttribute('class', 'nn'); t.setAttribute('x', x); t.setAttribute('y', PISO + 40); t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('opacity', 0); t.textContent = String(k + 1).padStart(2, '0'); nums.appendChild(t);
+});
+const sube = (k, t) => {
+  tl.to('#b' + k, { attr: { y: TOP[k], height: PISO - TOP[k] }, duration: .34, ease: 'power3.out' }, t);
+  tl.to('#n' + k, { opacity: 1, duration: .25, ease: 'power1.out' }, t + .1);
+};
+for (const id of ['omc', 'emc', 'orbit', 'ring']) { const el = $(id); el.setAttribute('cx', OX); el.setAttribute('cy', OY); }
+$('omc').setAttribute('transform', `rotate(-90 ${OX} ${OY})`);
+const meta = $('meta');
+meta.textContent = SPEC.meta || '';
+meta.setAttribute('x', OX - 198); meta.setAttribute('y', OY + 7);
+// chispas: 22 puntos que salen del punto cuando llega arriba
+const sp = $('sparks');
+for (let i = 0; i < 22; i++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', OX); c.setAttribute('cy', OY); c.setAttribute('r', i % 3 ? 3.5 : 5.5); c.setAttribute('opacity', 0);
+  c.id = 'sp' + i; sp.appendChild(c);
+}
+gsap.set('#ball', { x: BX[0], y: TOP[0] - R, transformOrigin: '50% 100%', scale: 0 });
+gsap.set('#pulse', { x: BX[0], y: TOP[0] - R, transformOrigin: '50% 50%' });
+tl.to('#piso', { attr: { x2: 968 }, duration: .5, ease: 'power3.out' }, 0);
+// el punto llega grande y se asienta; un aro fino sale de el
+tl.to('#ball', { scale: 2.1, duration: .16, ease: 'power2.out' }, 0);
+tl.to('#ball', { scale: 1, duration: .26, ease: 'power3.inOut' }, .16);
+tl.fromTo('#pulse', { opacity: .9, scale: 1 }, { opacity: 0, scale: 3.2, duration: .5, ease: 'power2.out' }, .2);
+sube(0, .18);
+// cada escalon sube y despues el punto salta a el
+const STEP = Math.min(.5, Math.max(.3, 1.6 / (N - 1)));
+for (let k = 1; k < N; k++) {
+  const tb = .42 + STEP * (k - 1);
+  const th = tb + .2;
+  const y0 = TOP[k - 1] - R, y1 = TOP[k] - R, peak = Math.min(y0, y1) - 110;
+  sube(k, tb);
+  tl.to('#ball', { scaleY: .78, scaleX: 1.18, duration: .05, ease: 'power1.out' }, th - .05);
+  tl.to('#ball', { x: BX[k], duration: .3, ease: 'none' }, th);
+  tl.to('#ball', { scaleY: 1.12, scaleX: .9, duration: .1, ease: 'power1.out' }, th);
+  tl.to('#ball', { scaleY: 1, scaleX: 1, duration: .1, ease: 'power1.in' }, th + .1);
+  tl.to('#ball', { y: peak, duration: .15, ease: 'power2.out' }, th);
+  tl.to('#ball', { y: y1, duration: .15, ease: 'power2.in' }, th + .15);
+  tl.to('#ball', { scaleY: .74, scaleX: 1.22, duration: .05, ease: 'power1.out' }, th + .3);
+  tl.to('#ball', { scaleY: 1, scaleX: 1, duration: .18, ease: 'back.out(3)' }, th + .35);
+}
+// el remate arriba: entra la segunda frase, se dibujan la orbita y el aro, saltan las chispas y los escalones se apagan un poco
+const TP = .42 + STEP * (N - 2) + .58;
+if (lines.length > 1) { tl.set('#c1', { visibility: 'hidden' }, TP); tl.set('#c2', { visibility: 'visible' }, TP); tl.fromTo('#c2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .35, ease: 'power2.out' }, TP); }
+tl.fromTo('#pulse', { x: OX, y: OY, opacity: .9, scale: 1 }, { opacity: 0, scale: 4.2, duration: .6, ease: 'power2.out', immediateRender: false }, TP);
+tl.to('#omc', { attr: { 'stroke-dashoffset': 0 }, duration: .55, ease: 'power2.inOut' }, TP + .05);
+tl.to('#emc', { attr: { 'stroke-dashoffset': 0 }, duration: .6, ease: 'power2.inOut' }, TP + .18);
+tl.fromTo('#orbit', { rotation: 0, svgOrigin: `${OX} ${OY}` }, { rotation: 40, svgOrigin: `${OX} ${OY}`, duration: 1.6 + (Number(SPEC.hold) || 0), ease: 'none' }, TP);
+tl.to('#bars', { opacity: .4, duration: .5, ease: 'power2.out' }, TP + .1);
+if (SPEC.meta) tl.fromTo('#meta', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: .4, ease: 'power2.out' }, TP + .35);
+for (let i = 0; i < 22; i++) {
+  const a = i / 22 * Math.PI * 2 + (i % 2) * .12;
+  const d = 140 + (i % 4) * 24;
+  tl.fromTo('#sp' + i, { x: 0, y: 0, opacity: 0 }, { x: Math.cos(a) * d, y: Math.sin(a) * d * .82, opacity: 1, duration: .5, ease: 'power3.out' }, TP + .05);
+  tl.to('#sp' + i, { opacity: i % 3 ? .3 : .75, duration: .5, ease: 'power1.out' }, TP + .55);
+}
+tl.set({}, {}, __DURATION__);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+})();
+</script>
+</div>
+</body></html>

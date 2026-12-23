@@ -1,0 +1,14 @@
+{
+  "seccion": "Fiscal y laboral",
+  "label": "Jornada máxima semanal en México",
+  "values": [48, 46, 44, 42, 40],
+  "labels": ["2026", "2027", "2028", "2029", "2030"],
+  "suffix": " h",
+  "min": 36,
+  "ticks": [48, 44, 40],
+  "step": true,
+  "nota": "Baja dos horas cada 1 de enero, de 2027 a 2030.",
+  "fuente": "Fuente: decreto publicado en el DOF el 3 de marzo de 2026.",
+  "tema": "jade",
+  "hold": 1.0
+}

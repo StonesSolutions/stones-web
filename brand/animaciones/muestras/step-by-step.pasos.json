@@ -1,0 +1,8 @@
+{
+  "seccion": "Metodología",
+  "lines": ["Una fase a la vez.", "Así se implementa *STEP BY STEP*."],
+  "steps": 5,
+  "meta": "GO LIVE",
+  "tema": "jade",
+  "hold": 1.4
+}
