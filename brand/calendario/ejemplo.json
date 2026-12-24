@@ -1,0 +1,149 @@
+{
+ "titulo": "28 de diciembre al 3 de enero",
+ "portadas": "portadas_v4",
+ "dias": [
+  {
+   "fecha": "2026-12-28",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "Reglas de reabastecimiento: que Odoo te avise antes de quedarte sin producto",
+     "formato": "Carrusel",
+     "visual": "Carrusel de 5 láminas en blanco y negro: el paso a paso",
+     "musica": false,
+     "estado": "producir",
+     "seccion": "Tip Odoo",
+     "slug": "tip-odoo",
+     "etiqueta": "5 láminas"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «Seis formas de trabajar con STONES»",
+     "formato": "Carrusel y stories",
+     "visual": "7 láminas en jade y oro con textura de piedra: implementación, licencias, desarrollos a la medida, integraciones, Carta Porte y CFDI 4.0, sistemas por industria",
+     "musica": false,
+     "estado": "producir"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-29",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "Caso tipo (anónimo): una empresa de renta de equipo que dejó de cobrar a mano",
+     "formato": "Publicación",
+     "visual": "Portada de la sección",
+     "musica": false,
+     "estado": "portada",
+     "seccion": "Caso de éxito",
+     "slug": "caso-de-exito"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-30",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "Cierre de año en Odoo: lo que conviene dejar listo antes del 31",
+     "formato": "Carrusel",
+     "visual": "Carrusel de 6 láminas en blanco y negro: lista de verificación del cierre",
+     "musica": false,
+     "estado": "producir",
+     "seccion": "Fiscal y laboral",
+     "slug": "fiscal-laboral",
+     "etiqueta": "6 láminas"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-31",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "¿Cuánto tarda una implementación de Odoo?",
+     "formato": "Video",
+     "visual": "Video de 5 a 8 s en blanco y negro: las fases de un proyecto, más la portada de la sección",
+     "musica": true,
+     "estado": "producir",
+     "seccion": "Preguntas frecuentes",
+     "slug": "preguntas-frecuentes",
+     "etiqueta": "video"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Recap 2026: «Así construimos el 2026»",
+     "formato": "Carrusel con video y stories",
+     "visual": "10 láminas animadas (feed 1080×1350 y stories 1080×1920) y video completo de 60 s. Pieza lista",
+     "musica": true,
+     "estado": "lista"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-01",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "Tres números para arrancar el año: ventas, cobranza y flujo",
+     "formato": "Publicación",
+     "visual": "Portada de la sección",
+     "musica": false,
+     "estado": "portada",
+     "seccion": "Tips empresariales",
+     "slug": "tips-empresariales"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-02",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "De TinyERP a Odoo: la historia detrás del nombre",
+     "formato": "Carrusel",
+     "visual": "Carrusel de 5 láminas en blanco y negro: línea de tiempo del nombre",
+     "musica": false,
+     "estado": "producir",
+     "seccion": "Dato curioso",
+     "slug": "dato-curioso",
+     "etiqueta": "5 láminas"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Reel «Pregúntale a tu Odoo»",
+     "formato": "Reel y story",
+     "visual": "Corto 3D de 20 a 30 s en el estilo del reel que compartiste: un director en su escritorio le pregunta a la IA conectada a su Odoo; mascota propia (una piedra de jade). Con voz, subtítulos y música",
+     "musica": true,
+     "estado": "producir"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-03",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "titulo": "El SPoC: la persona que más influye en que tu proyecto salga a tiempo",
+     "formato": "Publicación",
+     "visual": "Portada de la sección",
+     "musica": false,
+     "estado": "portada",
+     "seccion": "Consejo del consultor",
+     "slug": "consejo-consultor"
+    }
+   ]
+  }
+ ]
+}
