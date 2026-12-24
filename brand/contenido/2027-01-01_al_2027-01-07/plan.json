@@ -1,0 +1,159 @@
+{
+ "titulo": "1 al 7 de enero de 2027",
+ "portadas": "portadas_v4",
+ "nota": "Todo producido el 24 de diciembre. Nada está programado: falta la autorización de Raúl.",
+ "dias": [
+  {
+   "fecha": "2027-01-01",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Tips empresariales",
+     "slug": "tips-empresariales",
+     "titulo": "Tres números para arrancar el año: ventas, cobranza y flujo",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-02",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Dato curioso",
+     "slug": "dato-curioso",
+     "titulo": "De TinyERP a Odoo: la historia detrás del nombre",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: 2005, 2008, 2014 y qué significa «Odoo»",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-02_pdl_de-tinyerp-a-odoo/lamina-01.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Reel «Pregúntale a tu Odoo»",
+     "formato": "Reel y story",
+     "visual": "22 s: escritorio de noche en 3D, la piedra de jade como mascota y tres tarjetas de ejemplo. Voz sintética, subtítulos y música",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "22 s",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-02_stones_preguntale-a-tu-odoo/portada.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-03",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Consejo del consultor",
+     "slug": "consejo-consultor",
+     "titulo": "El SPoC: la persona que más influye en que tu proyecto salga a tiempo",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-04",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Tip Odoo",
+     "slug": "tip-odoo",
+     "titulo": "Actividades programadas: que ningún seguimiento dependa de la memoria",
+     "formato": "Carrusel",
+     "visual": "6 láminas en blanco y negro: cuatro pasos y una regla",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "6 láminas",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-04_pdl_actividades-programadas/lamina-01.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «STEP BY STEP: las nueve fases»",
+     "formato": "Carrusel y story",
+     "visual": "10 láminas en jade y oro con piedras 3D; story animada de 21 s",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "10 láminas",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-04_stones_step-by-step/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-05",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Caso de éxito",
+     "slug": "caso-de-exito",
+     "titulo": "Caso tipo (anónimo): una fábrica que separó producción, venta y servicio sin revolver inventarios",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-06",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Fiscal y laboral",
+     "slug": "fiscal-laboral",
+     "titulo": "Nómina al arrancar el año: qué actualizar en Odoo en enero",
+     "formato": "Carrusel",
+     "visual": "6 láminas en blanco y negro: salario mínimo, jornada, cuotas del IMSS, UMA y lista de revisión",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "6 láminas",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-06_pdl_nomina-2027/lamina-01.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Día de Reyes: «Tres regalos para tu operación»",
+     "formato": "Publicación y story",
+     "visual": "Tres piedras de jade con esferas de oro bajo una estrella; story animada de 9 s",
+     "musica": true,
+     "estado": "lista",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-06_stones_dia-de-reyes/publicacion-4x5.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-07",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Preguntas frecuentes",
+     "slug": "preguntas-frecuentes",
+     "titulo": "¿Cuánto cuesta Odoo? Los tres componentes del precio",
+     "formato": "Video",
+     "visual": "15 s en blanco y negro: un recibo con licencias, implementación y soporte",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-01_al_2027-01-07/2027-01-07_pdl_cuanto-cuesta-odoo/portada-4x5.jpg"
+    }
+   ]
+  }
+ ]
+}

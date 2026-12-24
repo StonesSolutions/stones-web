@@ -1,0 +1,199 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#02130e;font-family:Poppins,sans-serif;font-weight:300;color:#fff}
+.pared{position:absolute;inset:-40px;background:radial-gradient(85% 34% at 50% 40%,#0b4533 0%,#063023 42%,#02160f 100%);transform-origin:540px 760px}
+.bk{position:absolute;border-radius:50%}
+.cam{position:absolute;inset:0;transform-origin:540px 800px}
+.capa{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ui{position:absolute;left:@@UIX@@px;top:@@UIY@@px;width:@@UIW@@px;height:@@UIH@@px;overflow:hidden;background:#05231a;border-radius:3px}
+.ui:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,0) 36%);pointer-events:none}
+.st{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:0;right:0;top:0;height:64px;background:#0a3729;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:26px}
+.hd b{font-weight:500}
+.hd .r{font-size:16px;letter-spacing:.24em;font-weight:500;color:#D5B84F}
+.hd .pt{display:inline-block;width:11px;height:11px;border-radius:50%;background:#D5B84F;margin-right:12px;vertical-align:1px}
+/* estado 1: el reporte que no sale */
+#rep .fila{position:absolute;left:26px;height:20px;border-radius:6px;background:rgba(255,255,255,.07)}
+#rep .ctr{position:absolute;left:0;right:0;top:186px;text-align:center}
+#rep .ctr p{font-size:31px;margin-top:16px;color:rgba(255,255,255,.92)}
+#rep .bar{width:380px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin:22px auto 0;overflow:hidden}
+#rep .bar i{display:block;height:100%;background:#D5B84F;border-radius:3px}
+/* estado 2: el chat */
+#q{position:absolute;right:24px;top:86px;white-space:nowrap;background:rgba(213,184,79,.15);border:1.5px solid rgba(213,184,79,.75);border-radius:24px 24px 6px 24px;padding:13px 24px;font-size:28px;line-height:1.3;opacity:0;transform-origin:100% 100%}
+#a{position:absolute;left:26px;top:196px;display:flex;align-items:center;gap:16px;font-size:28px;opacity:0}
+#a .av{width:42px;height:42px;border-radius:50%;border:2px solid #D5B84F;display:flex;align-items:center;justify-content:center}
+#a .av i{width:12px;height:12px;border-radius:50%;background:#D5B84F}
+#a .ds{display:flex;gap:9px;align-items:center}
+#a .ds i{width:12px;height:12px;border-radius:50%;background:#D5B84F}
+.inp{position:absolute;left:20px;right:20px;bottom:16px;height:66px;border-radius:33px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;padding:0 11px 0 26px;font-size:27px}
+.inp .tx{flex:1;white-space:nowrap;overflow:hidden}
+.inp .ph{color:rgba(255,255,255,.42)}
+.inp .cr{display:inline-block;width:2px;height:28px;background:#D5B84F;vertical-align:-6px;margin-left:2px}
+.inp .env{width:46px;height:46px;border-radius:50%;background:#D5B84F;display:flex;align-items:center;justify-content:center}
+/* estado 3: la conexion */
+#con .fila2{position:absolute;left:0;right:0;top:150px;display:flex;align-items:center;justify-content:center}
+#con .pl{border:1.5px solid #D5B84F;border-radius:44px;padding:17px 32px;font-size:31px;background:rgba(213,184,79,.08);white-space:nowrap}
+#con .ln{position:relative;width:120px;height:2px;background:rgba(213,184,79,.3)}
+#con .ln i{position:absolute;left:0;top:0;height:2px;background:#D5B84F}
+#con .ln b{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#F6E7A6;box-shadow:0 0 14px #F6E7A6;margin-left:-6px}
+#con .por{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:17px;letter-spacing:.3em;font-weight:500;color:rgba(255,255,255,.7)}
+#con .lg{position:absolute;left:50%;top:346px;width:290px;margin-left:-145px}
+/* la mascota */
+.velo{position:absolute;left:-60px;right:-60px;top:1077px;bottom:-60px;background:linear-gradient(180deg,rgba(1,14,10,.30) 0%,rgba(1,14,10,.56) 34%,rgba(1,14,10,.78) 100%)}
+.mas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:@@PCX@@px @@PBASE@@px}
+.ojos{position:absolute;left:0;top:0;width:1080px;height:1920px}
+/* tarjetas */
+.card{position:absolute;left:0;top:0;width:320px;height:224px;margin:-112px 0 0 -160px;border-radius:26px;padding:24px 26px;opacity:0;
+  background:linear-gradient(158deg,#0f7453 0%,#07483a 55%,#053327 100%);border:1.5px solid rgba(213,184,79,.75);box-shadow:0 34px 70px rgba(0,0,0,.6)}
+.card .lb{font-size:15px;letter-spacing:.24em;font-weight:500;color:#D5B84F;white-space:nowrap}
+.card .vl{font-size:62px;font-weight:500;line-height:1.02;margin-top:16px;white-space:nowrap;letter-spacing:-.02em}
+.card .vl small{font-size:.46em;font-weight:400;letter-spacing:0;margin-left:6px;color:rgba(255,255,255,.86)}
+.card .nt{font-size:19px;margin-top:10px;color:rgba(255,255,255,.8);white-space:nowrap}
+.card .ej{position:absolute;right:16px;top:17px;font-size:10px;letter-spacing:.2em;font-weight:500;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 8px 2px 10px;color:rgba(255,255,255,.78)}
+.logo{position:absolute;left:50%;top:250px;width:190px;margin-left:-95px}
+.sub{position:absolute;left:50px;right:50px;top:1438px;text-align:center;font-weight:700;font-size:62px;line-height:1.12;letter-spacing:-.012em;
+  text-shadow:0 2px 3px rgba(0,0,0,.75),0 6px 26px rgba(0,0,0,.8),0 0 60px rgba(0,0,0,.55)}
+.sub span{display:inline-block;margin:0 .13em}
+.sub span.on{color:#E2C766}
+.fin{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 55% at 50% 44%,#0a7a57 0%,#036D4C 24%,#023b2a 60%,#01130d 100%);text-align:center}
+.fin img{width:430px;margin-top:742px}
+.fin h2{font-weight:300;font-size:66px;margin-top:70px;letter-spacing:-.012em}
+.fin h2 em{font-style:normal;color:#E2C766}
+.fin p{font-size:21px;letter-spacing:.34em;font-weight:500;color:rgba(255,255,255,.78);margin-top:34px}
+.fin .web{font-size:30px;letter-spacing:.2em;font-weight:500;color:#D5B84F;margin-top:150px}
+.negro{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div class="pared"></div><div id="bokeh"></div>
+<div class="cam">
+  <img class="capa" src="file://@@AQUI@@/escritorio/placa.png">
+  <div class="ui">
+    <div class="st" id="rep"><div class="hd"><span>Reporte semanal de ventas</span><span class="r" style="font-size:26px;letter-spacing:.06em">21:00</span></div>
+      <div id="filas"></div>
+      <div class="ctr"><svg width="64" height="64" viewBox="-32 -32 64 64"><circle r="25" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="5"/><circle id="giro" r="25" fill="none" stroke="#D5B84F" stroke-width="5" stroke-linecap="round" stroke-dasharray="46 200"/></svg>
+        <p>Generando reporte…</p><div class="bar"><i id="prog"></i></div></div></div>
+    <div class="st" id="chat"><div class="hd"><span><i class="pt"></i><b>Pregúntale a tu Odoo</b></span><span class="r">IA CONECTADA</span></div>
+      <div id="q">¿Cuánto vendimos esta semana y quién nos debe?</div>
+      <div id="a"><span class="av"><i></i></span><span class="ds" id="dots"><i></i><i></i><i></i></span><span id="ans">Listo. Esto encontré:</span></div>
+      <div class="inp"><span class="tx" id="tx"></span><span class="env"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="#04241b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+    <div class="st" id="con"><div class="hd"><span><i class="pt"></i><b>Pregúntale a tu Odoo</b></span><span class="r">IA CONECTADA</span></div>
+      <div class="fila2"><span class="pl" id="pl1">Tu Odoo</span><span class="ln"><i id="lni"></i><b id="lnb"></b></span><span class="pl" id="pl2">Inteligencia artificial</span></div>
+      <div class="por" id="por">CONECTADO POR</div><img class="lg" id="lg" src="file:///home/claude/brand/logo_white.png"></div>
+  </div>
+  <div class="velo"></div>
+  <img class="capa" src="file://@@AQUI@@/escritorio/fijos.png">
+  <svg class="capa" id="vapor" viewBox="0 0 1080 1920"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" style="filter:blur(3px)"><path id="v1"/><path id="v2"/></g></svg>
+  <div class="mas" id="mas"><img class="capa" src="file://@@AQUI@@/escritorio/piedra.png">
+    <svg class="ojos" viewBox="0 0 1080 1920">
+      <defs><clipPath id="c1"><ellipse id="e1c" cx="-56" cy="0" rx="25" ry="31"/></clipPath><clipPath id="c2"><ellipse id="e2c" cx="56" cy="0" rx="25" ry="31"/></clipPath></defs>
+      <g transform="translate(@@PCX@@ @@PCY@@) translate(4 -14) rotate(-3)">
+        <g id="abiertos">
+          <ellipse id="e1s" cx="-56" cy="3" rx="27" ry="33" fill="rgba(0,20,14,.45)"/><ellipse id="e2s" cx="56" cy="3" rx="27" ry="33" fill="rgba(0,20,14,.45)"/>
+          <ellipse id="e1" cx="-56" cy="0" rx="25" ry="31" fill="#fbfaf4"/><ellipse id="e2" cx="56" cy="0" rx="25" ry="31" fill="#fbfaf4"/>
+          <g clip-path="url(#c1)"><g id="p1"><circle cx="-56" cy="0" r="14.5" fill="#06231a"/><circle cx="-61" cy="-6" r="4.6" fill="#fff"/></g></g>
+          <g clip-path="url(#c2)"><g id="p2"><circle cx="56" cy="0" r="14.5" fill="#06231a"/><circle cx="51" cy="-6" r="4.6" fill="#fff"/></g></g>
+        </g>
+        <g id="felices" fill="none" stroke="#fbfaf4" stroke-width="9" stroke-linecap="round" opacity="0"><path d="M-80,8 Q-56,-22 -32,8"/><path d="M32,8 Q56,-22 80,8"/></g>
+      </g>
+    </svg></div>
+  <svg class="capa" id="chispa" viewBox="0 0 1080 1920" opacity="0"><g id="chg"><path d="M0,-46 Q4,-4 46,0 Q4,4 0,46 Q-4,4 -46,0 Q-4,-4 0,-46Z" fill="#F6E7A6"/></g></svg>
+  <div class="card" id="k1"><span class="ej">EJEMPLO</span><div class="lb">VENTAS · SEMANA</div><div class="vl">$1.28<small>M</small></div><div class="nt">▲ 12 % vs. la anterior</div></div>
+  <div class="card" id="k2"><span class="ej">EJEMPLO</span><div class="lb">POR COBRAR</div><div class="vl">$312<small>mil</small></div><div class="nt">7 facturas vencidas</div></div>
+  <div class="card" id="k3"><span class="ej">EJEMPLO</span><div class="lb">INVENTARIO</div><div class="vl">4<small>productos</small></div><div class="nt">por debajo del mínimo</div></div>
+</div>
+<img class="logo" id="logo" src="file:///home/claude/brand/logo_white.png">
+<div class="sub" id="sub"></div>
+<div class="fin" id="fin"><img src="file:///home/claude/brand/logo_white.png"><h2>Pregúntale <em>a tu Odoo.</em></h2><p>IA CONECTADA A TU ERP</p><div class="web">WWW.STONES.MX</div></div>
+<div class="negro" id="negro"></div>
+<script>
+const OFF=@@OFF@@, CAPS=@@CAPS@@;
+const c=x=>x<0?0:x>1?1:x, eo=x=>1-Math.pow(1-c(x),3), io=x=>{x=c(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bo=x=>{x=c(x);const a=1.70158,b=a+1;return 1+b*Math.pow(x-1,3)+a*Math.pow(x-1,2)};
+const $=s=>document.querySelector(s), L=(a,b,k)=>a+(b-a)*k;
+const rg=(v,a,b)=>c((v-a)/(b-a));
+// claves: interpola una lista [[t,valor],...]
+function kf(v,ks){if(v<=ks[0][0])return ks[0][1];for(let i=1;i<ks.length;i++){if(v<=ks[i][0]){const k=io((v-ks[i-1][0])/(ks[i][0]-ks[i-1][0]));return L(ks[i-1][1],ks[i][1],k)}}return ks[ks.length-1][1]}
+// ---------- fondo: luces de ciudad fuera de foco ----------
+(function(){const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);const b=$('#bokeh');let h='';
+ for(let i=0;i<20;i++){const x=R()*1080,y=215+R()*830,r=20+R()*62,o=.17+R()*.24,oro=R()<.72;
+  h+='<div class="bk" data-x="'+x+'" data-y="'+y+'" data-o="'+o+'" data-f="'+(.6+R()*1.5)+'" data-p="'+(R()*6.28)+'" style="width:'+(2*r)+'px;height:'+(2*r)+'px;margin:-'+r+'px 0 0 -'+r+'px;filter:blur('+(5+r*.12)+'px);background:radial-gradient(circle,'+(oro?'rgba(233,200,104,.95)':'rgba(140,235,190,.8)')+' 0%,'+(oro?'rgba(213,184,79,.75)':'rgba(90,200,150,.6)')+' 62%,rgba(213,184,79,0) 100%)"></div>'}
+ b.innerHTML=h;
+ let f='';const ys=[84,128,172,330,374,418];const ws=[420,620,520,560,380,640];ys.forEach((y,i)=>{f+='<div class="fila" style="top:'+y+'px;width:'+ws[i]+'px"></div>'});$('#filas').innerHTML=f;})();
+const BK=[...document.querySelectorAll('.bk')];
+const PREG='¿Cuánto vendimos esta semana y quién nos debe?';
+// tarjetas: posicion final y giro
+const KS=[{id:'#k1',x:302,y:772,r:-6,t0:10.90},{id:'#k2',x:778,y:772,r:6,t0:11.12},{id:'#k3',x:540,y:990,r:-2,t0:13.44}];
+const PULSO=[12.16,12.72,13.50];
+let capAct=-1;
+window.setT=function(t){
+  const v=t-OFF;
+  // ---------- fondo y camara ----------
+  const av=c(t/20.5), golpe=v>10.9?.012*Math.exp(-(v-10.9)*5):0;
+  $('.cam').style.transform='scale('+(1+.065*io(av)+golpe)+')';
+  $('.pared').style.transform='scale('+(1+.02*av)+')';
+  BK.forEach(e=>{const d=e.dataset;e.style.left=(+d.x+7*Math.sin(t*.22+ +d.p)+(+d.x-540)*.02*av)+'px';e.style.top=(+d.y+4*Math.cos(t*.17+ +d.p))+'px';e.style.opacity=+d.o*(.72+.28*Math.sin(t*+d.f+ +d.p))});
+  $('#negro').style.opacity=1-c(t/.35);
+  $('#logo').style.opacity=.95*eo((t-.2)/.6);
+  // ---------- pantalla ----------
+  const aChat=io(rg(v,2.86,3.26)), aCon=io(rg(v,16.0,16.5));
+  $('#rep').style.opacity=1-aChat; $('#chat').style.opacity=aChat*(1-aCon); $('#con').style.opacity=aCon;
+  $('#giro').setAttribute('transform','rotate('+(t*300)+')'); $('#prog').style.width=(34+1.4*c(t/3))+'%';
+  // escribir la pregunta
+  const n=Math.floor(PREG.length*rg(v,5.58,7.50)), enviado=v>=7.70;
+  const car=(Math.floor(t*2.2)%2===0||(v>5.58&&v<7.6))?'<i class="cr"></i>':'<i class="cr" style="opacity:0"></i>';
+  $('#tx').innerHTML=enviado?'<span class="ph">Escribe tu pregunta…</span>':(n>0?PREG.slice(0,n)+car:car+'<span class="ph">Escribe tu pregunta…</span>');
+  const q=$('#q'); const pq=eo(rg(v,7.70,7.98)); q.style.opacity=pq; q.style.transform='translateY('+((1-pq)*46)+'px) scale('+(.94+.06*pq)+')';
+  const a=$('#a'); const pa=eo(rg(v,8.02,8.32))*(1-io(rg(v,10.80,10.98))); a.style.opacity=pa;
+  $('#ans').style.display='none';
+  [...document.querySelectorAll('#dots i')].forEach((d,i)=>{const k=Math.max(0,Math.sin(t*6.4-i*.75));d.style.transform='translateY('+(-9*k)+'px)';d.style.opacity=.45+.55*k});
+  // conexion
+  const pl1=eo(rg(v,16.25,16.6)), pl2=eo(rg(v,16.75,17.1)), ln=io(rg(v,16.5,17.3));
+  $('#pl1').style.opacity=pl1; $('#pl1').style.transform='scale('+(.9+.1*pl1)+')'; $('#pl2').style.opacity=pl2; $('#pl2').style.transform='scale('+(.9+.1*pl2)+')';
+  $('#lni').style.width=(120*ln)+'px'; const viaje=((t*.9)%1); $('#lnb').style.left=(120*(ln<1?ln:viaje))+'px'; $('#lnb').style.opacity=ln>0?1:0;
+  const pp=eo(rg(v,17.45,17.85)); $('#por').style.opacity=pp; $('#lg').style.opacity=eo(rg(v,17.6,18.05)); $('#lg').style.transform='translateY('+((1-eo(rg(v,17.6,18.05)))*14)+'px)';
+  // ---------- tarjetas ----------
+  KS.forEach((k,i)=>{const el=$(k.id); const ent=rg(v,k.t0,k.t0+.6), sal=io(rg(v,15.62+i*.1,16.12+i*.1));
+    const p=bo(ent)*(1-sal); let x=L(540,k.x,eo(ent)*(1-sal)), y=L(726,k.y,eo(ent)*(1-sal));
+    const fl=ent>=1?1:0; y+=fl*5*Math.sin(t*1.5+i*2.1); 
+    const pu=rg(v,PULSO[i],PULSO[i]+.55), pul=pu>0&&pu<1?Math.sin(pu*Math.PI):0;
+    const s=Math.max(.001,(.2+.8*p))*(1+.085*pul);
+    el.style.opacity=c(ent*4)*(1-sal);
+    el.style.transform='translate('+x+'px,'+y+'px) rotate('+(k.r*eo(ent)*(1-sal)+fl*.6*Math.sin(t*1.1+i))+'deg) scale('+s+')';
+    el.style.boxShadow='0 34px 70px rgba(0,0,0,.6),0 0 '+(60*pul)+'px rgba(226,199,102,'+(.75*pul)+')';
+    el.style.zIndex=pul>0?5:(i===2?3:2)});
+  // ---------- mascota ----------
+  const salto=(t0,d,h)=>{const p=(v-t0)/d;return p>0&&p<1?-h*4*p*(1-p):0};
+  const hop=salto(3.04,.42,30)+salto(10.93,.42,36)+salto(17.72,.36,16);
+  const asienta=(t0)=>{const p=(v-t0)/.22;return p>0&&p<1?Math.sin(p*Math.PI):0};
+  const sq=asienta(3.46)+asienta(11.35)+asienta(18.08);
+  const resp=.012*Math.sin(t*2.6);
+  const cabeceo=kf(v,[[-1,0],[1.9,0],[2.25,-7],[2.6,-7.5],[2.98,0],[4.5,0],[4.85,5],[5.5,5],[5.9,2.5],[7.9,2.5],[8.3,0],[15.7,0],[15.95,4],[16.2,0],[30,0]]);
+  $('#mas').style.transform='translateY('+hop+'px) rotate('+cabeceo+'deg) scale('+(1+.03*sq-resp*.4)+','+(1-.05*sq+resp+(hop<0?.03:0))+')';
+  // ojos: apertura, mirada y alegria
+  let ab=kf(v,[[-1,.5],[.6,.42],[1.6,.34],[2.3,.18],[2.9,.2],[3.12,1.2],[3.6,1],[10.8,1],[10.95,1.22],[11.4,1],[30,1]]);
+  // parpadeos
+  [4.25,6.35,9.05,13.0,14.9,16.6].forEach(b=>{const p=(v-b)/.16;if(p>0&&p<1)ab*=1-Math.sin(p*Math.PI)});
+  const feliz=Math.max(io(rg(v,11.5,11.7))*(1-io(rg(v,12.0,12.2))), io(rg(v,17.75,17.95)));
+  const mx=kf(v,[[-1,7],[2.9,7],[3.15,0],[4.5,0],[4.8,8],[7.9,8],[8.2,5],[10.9,6],[11.2,4],[12.1,4],[12.3,2],[12.7,2],[12.9,9],[13.4,9],[13.6,6],[15.5,6],[15.8,0],[30,0]]);
+  const my=kf(v,[[-1,-7],[2.9,-7],[3.15,0],[4.5,0],[4.8,-8],[7.9,-8],[8.2,-9],[10.9,-9],[11.2,-8],[12.1,-8],[13.4,-8],[13.6,-5],[15.5,-5],[15.8,0],[30,0]])+(v>8.2&&v<10.85?1.5*Math.sin(t*5):0);
+  const ry=31*Math.min(1.25,ab), rx=25*(ab>1?1+(ab-1)*.5:1);
+  ['e1','e2'].forEach(id=>{$('#'+id).setAttribute('ry',ry);$('#'+id).setAttribute('rx',rx);$('#'+id+'c').setAttribute('ry',ry);$('#'+id+'c').setAttribute('rx',rx);$('#'+id+'s').setAttribute('ry',ry+2);$('#'+id+'s').setAttribute('rx',rx+2)});
+  $('#p1').setAttribute('transform','translate('+mx+' '+my+')'); $('#p2').setAttribute('transform','translate('+mx+' '+my+')');
+  $('#abiertos').setAttribute('opacity',1-feliz); $('#felices').setAttribute('opacity',feliz);
+  // chispa de la idea
+  const ch=rg(v,3.06,3.95), cs=ch>0&&ch<1?Math.sin(ch*Math.PI):0; $('#chispa').setAttribute('opacity',cs);
+  $('#chg').setAttribute('transform','translate(446 '+(1068-30*ch)+') rotate('+(ch*70)+') scale('+(.5+.7*cs)+')');
+  // vapor de la taza
+  const vp=(id,x0,ph)=>{const k=((t*.34+ph)%1), y=1168-k*105, o=Math.sin(k*Math.PI)*.2; const sx=9*Math.sin(t*1.3+ph*9);
+    $(id).setAttribute('d','M'+x0+','+(y+52)+' C'+(x0+14+sx)+','+(y+34)+' '+(x0-14-sx)+','+(y+18)+' '+(x0+sx*.5)+','+y); $(id).setAttribute('opacity',o)};
+  vp('#v1',795,0); vp('#v2',822,.5);
+  // ---------- subtitulos ----------
+  let i=-1; for(let k=0;k<CAPS.length;k++){if(v>=CAPS[k].s-.02&&v<CAPS[k].e+.14){i=k}}
+  const sub=$('#sub');
+  if(i!==capAct){capAct=i; sub.innerHTML=i<0?'':CAPS[i].w.map(w=>'<span>'+w.t+'</span>').join('')}
+  if(i>=0){const cp=CAPS[i]; const ent=eo((v-cp.s+.02)/.14); sub.style.opacity=t>=OFF+19.45?0:1; sub.style.transform='scale('+(.93+.07*ent)+')';
+    [...sub.children].forEach((sp,j)=>{const w=cp.w[j]; sp.className=(v>=w.s-.02&&(j===cp.w.length-1||v<cp.w[j+1].s-.02))?'on':''})}
+  // ---------- cierre ----------
+  const f=io(rg(v,19.42,19.9)); $('#fin').style.opacity=f; $('#logo').style.opacity=Math.min(+$('#logo').style.opacity,1-f);
+};
+setT(0);
+</script></body></html>
