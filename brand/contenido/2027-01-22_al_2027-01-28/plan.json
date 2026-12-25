@@ -1,0 +1,171 @@
+{
+ "titulo": "22 al 28 de enero de 2027",
+ "portadas": "portadas_v4",
+ "nota": "Todo producido el 24 de diciembre. Nada está programado: falta la autorización de Raúl.",
+ "dias": [
+  {
+   "fecha": "2027-01-22",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Método STEP BY STEP",
+     "slug": "metodologia-sbs",
+     "titulo": "Validación de fases: por qué no avanzamos sin la firma",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Reel «Cierre de mes sin desvelo»",
+     "formato": "Reel y story",
+     "visual": "22 s: segundo episodio de la piedra de jade en su escritorio (3D): el cierre de mes en tres tarjetas de ejemplo. Voz sintética y subtítulos palabra por palabra",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "22 s",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-22_stones_cierre-de-mes/portada.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-23",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Dato curioso",
+     "slug": "dato-curioso",
+     "titulo": "Kanban nació en un supermercado",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: Toyota mira los anaqueles, qué significa la palabra, la idea de «jalar» y el tablero de tu CRM",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-23_pdl_kanban/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-24",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Consejo del consultor",
+     "slug": "consejo-consultor",
+     "titulo": "Un dueño por proceso: quién decide cuando dos áreas no se ponen de acuerdo",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «STONES en cifras»",
+     "formato": "Carrusel y story",
+     "visual": "6 láminas: las cifras que publica www.stones.mx (retención, proyectos, usuarios y certificaciones) con pilas de piedras como gráfica",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "6 láminas",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-24_stones_stones-en-cifras/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-25",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Tip Odoo",
+     "slug": "tip-odoo",
+     "titulo": "Importar desde Excel sin romper tus datos",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: plantilla, botón Probar, ID externo y la regla de la muestra",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-25_pdl_importar-excel/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-26",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Caso de éxito",
+     "slug": "caso-de-exito",
+     "titulo": "Caso tipo (anónimo): una empresa de servicios que empezó a cobrar todas sus horas",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «Después del Go Live: así te acompañamos»",
+     "formato": "Carrusel y story",
+     "visual": "6 láminas: soporte por ticket, horario, mejoras en ciclos cortos y capacitación continua, en jade y oro",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "6 láminas",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-26_stones_despues-del-go-live/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-27",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Fiscal y laboral",
+     "slug": "fiscal-laboral",
+     "titulo": "Prima de riesgo de trabajo: la declaración de febrero ante el IMSS",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: cuándo se presenta, desde cuándo aplica, quién la presenta y lista de revisión",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-27_pdl_prima-de-riesgo/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-28",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Preguntas frecuentes",
+     "slug": "preguntas-frecuentes",
+     "titulo": "¿Cada cuándo cambia de versión Odoo y qué implica para mi empresa?",
+     "formato": "Video",
+     "visual": "15 s en blanco y negro: línea de tiempo de las versiones 18, 19 y 20: una versión mayor al año y tres años de soporte estándar. Con música",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-28_pdl_versiones-de-odoo/portada-4x5.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Reel «Integraciones: tu Odoo conectado»",
+     "formato": "Reel y story",
+     "visual": "15 s: una piedra de jade al centro y líneas de oro que la conectan con otros sistemas (animación)",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-22_al_2027-01-28/2027-01-28_stones_integraciones/portada.jpg"
+    }
+   ]
+  }
+ ]
+}
