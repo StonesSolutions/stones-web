@@ -13,3 +13,13 @@ python3 tablero.py semana.json plan-semanal.jpg
 - Tipografía: Poppins de `brand/fonts`.
 
 Reglas de marca que el tablero y todo el contenido respetan: STONES y STONES BUSINESS GROUP siempre en mayúsculas, el blog se escribe PUNTA DE LANZA y la metodología STEP BY STEP; lo de STONES va en verde jade (#036D4C) o dorado (#D5B84F) y lo de PUNTA DE LANZA en blanco o negro.
+
+## Dónde están las piezas ya producidas
+
+Cada semana producida tiene su carpeta en `brand/contenido/<primer día>_al_<último día>/`, con las piezas finales por fecha y un `plan.json` que ya trae la `miniatura` de cada una (rutas relativas a `brand/`). Al armar el plan de una semana:
+
+1. Revisa si hay carpetas en `brand/contenido/` que cubran esos días y toma de su `plan.json` el título, el formato, el estado y la miniatura de cada pieza.
+2. Para los días que no tengan pieza producida, usa lo que diga la hoja «Programación» y deja que el tablero ponga la portada de la sección o el hueco «Pieza por producir».
+3. Corre el tablero desde `brand/` para que las rutas relativas funcionen: `python3 calendario/tablero.py <semana.json> <salida.jpg>`.
+
+Semanas producidas hasta ahora: `contenido/2027-01-01_al_2027-01-07/` (del 1 al 7 de enero de 2027; nada programado, falta la autorización de Raúl).
