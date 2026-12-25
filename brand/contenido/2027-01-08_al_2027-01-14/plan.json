@@ -1,0 +1,171 @@
+{
+ "titulo": "8 al 14 de enero de 2027",
+ "portadas": "portadas_v4",
+ "nota": "Todo producido el 24 de diciembre. Nada está programado: falta la autorización de Raúl.",
+ "dias": [
+  {
+   "fecha": "2027-01-08",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Método STEP BY STEP",
+     "slug": "metodologia-sbs",
+     "titulo": "La minuta: el documento que evita retrabajo en un proyecto",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Reel «Odoo, capa por capa»",
+     "formato": "Reel y story",
+     "visual": "15 s: seis placas de jade con vetas de oro (render 3D) que se separan una por una: ventas, compras, inventario, contabilidad, proyectos y, en la base, una sola base de datos",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-08_stones_odoo-capa-por-capa/portada.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-09",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Dato curioso",
+     "slug": "dato-curioso",
+     "titulo": "El código de barras: del chicle de 1974 al inventario de tu almacén",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: la idea en la arena (1949), el primer escaneo (1974), el almacén de hoy y la lección",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-09_pdl_codigo-de-barras/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-10",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Consejo del consultor",
+     "slug": "consejo-consultor",
+     "titulo": "Cómo levantar requerimientos en sitio y qué preguntar primero",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «El equipo detrás de STONES»",
+     "formato": "Carrusel y story",
+     "visual": "5 láminas: retratos del equipo en jade y oro (los mismos diez de la lámina del recap), por área: dirección, consultoría y desarrollo",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-10_stones_el-equipo/miniatura.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-11",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Tip Odoo",
+     "slug": "tip-odoo",
+     "titulo": "Ctrl + K: muévete por Odoo sin soltar el teclado",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: la paleta de comandos, los prefijos, cuatro atajos y el truco de la tecla Alt",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-11_pdl_ctrl-k/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-12",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Caso de éxito",
+     "slug": "caso-de-exito",
+     "titulo": "Caso tipo (anónimo): una distribuidora de alimentos que dejó de capturar cada pedido dos veces",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «Cinco señales de que tu implementación necesita un rescate»",
+     "formato": "Carrusel y story",
+     "visual": "7 láminas: una pila de piedras derrumbada (render 3D) en la portada, cinco señales y la pila reconstruida al cierre",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "7 láminas",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-12_stones_rescate-de-implementaciones/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-13",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Fiscal y laboral",
+     "slug": "fiscal-laboral",
+     "titulo": "Días de descanso obligatorio 2027: las ocho fechas que tu nómina debe conocer",
+     "formato": "Carrusel",
+     "visual": "6 láminas en blanco y negro: las ocho fechas por semestre, cómo se paga si se trabaja, lo que no es obligatorio y lista de revisión",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "6 láminas",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-13_pdl_descansos-2027/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-14",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Preguntas frecuentes",
+     "slug": "preguntas-frecuentes",
+     "titulo": "¿Qué información puedo llevarme a Odoo desde mi sistema anterior?",
+     "formato": "Video",
+     "visual": "15 s en blanco y negro: los datos que cambian de casa: catálogos, saldos y documentos abiertos pasan; el historial se decide. Con música",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-14_pdl_que-informacion-migrar/portada-4x5.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Reel «Piedra sobre piedra»",
+     "formato": "Reel y story",
+     "visual": "15 s: tres pilas de piedras de jade que crecen (3, 5 y 8) sobre piso pulido (render 3D), con texto que entra al ritmo de la música",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-08_al_2027-01-14/2027-01-14_stones_piedra-sobre-piedra/portada.jpg"
+    }
+   ]
+  }
+ ]
+}
