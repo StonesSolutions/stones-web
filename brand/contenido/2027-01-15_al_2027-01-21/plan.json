@@ -1,0 +1,159 @@
+{
+ "titulo": "15 al 21 de enero de 2027",
+ "portadas": "portadas_v4",
+ "nota": "Todo producido el 24 de diciembre. Nada está programado: falta la autorización de Raúl.",
+ "dias": [
+  {
+   "fecha": "2027-01-15",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Tips empresariales",
+     "slug": "tips-empresariales",
+     "titulo": "Antes de comprar software, escribe tu proceso en una página",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-16",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Dato curioso",
+     "slug": "dato-curioso",
+     "titulo": "La partida doble: más de 500 años sosteniendo tu contabilidad",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: Venecia 1494, la regla, lo que no inventó Pacioli y lo que hoy hace tu ERP",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-16_pdl_partida-doble/lamina-01.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «¿Qué puedes pedirle a STONES?»",
+     "formato": "Carrusel y story",
+     "visual": "6 láminas: los doce servicios de STONES en cuatro grupos, en jade y oro con textura de piedra",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "6 láminas",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-16_stones_que-puedes-pedirle/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-17",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Consejo del consultor",
+     "slug": "consejo-consultor",
+     "titulo": "Capacita con tus propios datos, no con los de demostración",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-18",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Tip Odoo",
+     "slug": "tip-odoo",
+     "titulo": "Favoritos: guarda la búsqueda que revisas todos los días",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: tres pasos (armar la vista, guardarla, hacerla tu inicio) y una regla",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-18_pdl_favoritos/lamina-01.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "«Una sola base de datos»",
+     "formato": "Imagen y story",
+     "visual": "superficie de jade con una veta de oro que une las áreas de la empresa (render 3D); publicación 4:5 y story",
+     "musica": false,
+     "estado": "lista",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-18_stones_una-sola-base-de-datos/imagen-4x5.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-19",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Caso de éxito",
+     "slug": "caso-de-exito",
+     "titulo": "Caso tipo (anónimo): una clínica que unió agenda, cobro y facturación",
+     "formato": "Publicación",
+     "visual": "Portada de la sección; texto listo",
+     "musica": false,
+     "estado": "portada"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-20",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Fiscal y laboral",
+     "slug": "fiscal-laboral",
+     "titulo": "Vacaciones: la tabla por antigüedad que tu sistema debe tener cargada",
+     "formato": "Carrusel",
+     "visual": "5 láminas en blanco y negro: los 12 días del primer año, la tabla completa, la prima de 25 % y lista de revisión",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "5 láminas",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-20_pdl_vacaciones/lamina-01.jpg"
+    },
+    {
+     "marca": "S",
+     "hora": "12:00",
+     "titulo": "Carrusel «Cinco preguntas que ya puedes hacerle a tu Odoo»",
+     "formato": "Carrusel y story",
+     "visual": "7 láminas: la piedra de jade (mascota) con cinco preguntas en burbujas de conversación y su respuesta de ejemplo",
+     "musica": false,
+     "estado": "lista",
+     "etiqueta": "7 láminas",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-20_stones_cinco-preguntas/lamina-01.jpg"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-21",
+   "piezas": [
+    {
+     "marca": "P",
+     "hora": "10:00",
+     "seccion": "Preguntas frecuentes",
+     "slug": "preguntas-frecuentes",
+     "titulo": "¿Y si mi proceso no cabe en el estándar de Odoo?",
+     "formato": "Video",
+     "visual": "15 s en blanco y negro: tres escalones en orden: configurar, adaptar y desarrollar a la medida. Con música",
+     "musica": true,
+     "estado": "lista",
+     "etiqueta": "15 s",
+     "miniatura": "contenido/2027-01-15_al_2027-01-21/2027-01-21_pdl_proceso-fuera-del-estandar/portada-4x5.jpg"
+    }
+   ]
+  }
+ ]
+}
