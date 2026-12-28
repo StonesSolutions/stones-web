@@ -1,0 +1,11 @@
+--- a/movimiento/camara.py
++++ b/movimiento/camara.py
+@@ -223,6 +223,8 @@
+ 
+ 
+ def sobre(fondo, capa):
++    if capa.ndim == 3 and capa.shape[2] == 3:      # página totalmente opaca: el PNG llega sin canal alfa
++        return capa.copy()
+     """Compone una captura RGBA (letra) sobre el cuadro."""
+     a = capa[:, :, 3]
+     if not a.any(): return fondo
