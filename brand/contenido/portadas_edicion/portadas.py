@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Imagen propia por edición de PUNTA DE LANZA (regla de oro del 30 dic 2026: ninguna imagen se publica dos veces).
+"""Imagen propia por edición de PUNTA DE LANZA (regla de oro del 30 dic 2026: ninguna imagen se publica dos veces;
+cada edición sale con su imagen, carrusel o reel, hecho para su tema).
 Una idea y una composición distinta por edición; base blanco/negro/plata con un acento de la paleta; logotipo de STONES.
-Uso: python3 hacer.py  ->  out/portada_edicion_<fecha>_1200x630.png  y  «Imagenes por edicion - 31 dic a 3 ene.jpg»"""
+Dos formatos: 1200x630 (LinkedIn y Facebook) y 1080x1350 (Instagram, para los días sin reel o carrusel).
+Uso: python3 portadas.py  ->  out/portada_edicion_<fecha>_1200x630.png, out/portada_edicion_<fecha>_1080x1350.jpg y las dos hojas"""
 import os, math
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
@@ -23,6 +25,10 @@ CSS = """
 .f{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.26em;font-weight:400}
 .f img{height:19px;display:block}
 .osc .f img{filter:none}.cla .f img{filter:brightness(0)}
+.c.v{width:1080px;height:1350px}
+.c.v .k{left:80px;top:92px;font-size:16px;gap:18px}.c.v .k i{width:46px}
+.c.v .t{left:80px}.c.v .s{left:82px;font-size:27px}
+.c.v .f{left:80px;right:80px;bottom:62px;font-size:15px}.c.v .f img{height:24px}
 """
 
 
@@ -31,12 +37,18 @@ def persona(x, y, k=1.0, c='#111'):
             f'<path d="M-15 16a15 15 0 0 1 30 0z"/></g>')
 
 
-def pie(url_color):
-    return f'<div class="f"><img src="{LOGO}"/><span style="color:{url_color}">WWW.STONES.MX/BLOG</span></div>'
+def lienzo(v, cls, fondo, color, svg, defs, fecha, titulo, sub, c_sub, tr, t_top, t_fs, s_top):
+    W, H = (1080, 1350) if v else (1200, 630)
+    s = f'<p class="s" style="top:{s_top}px;color:{c_sub}">{sub}</p>' if sub else ''
+    return f"""<div class="c {cls} {'v' if v else 'w'}" style="background:{fondo};color:{color}">
+<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs>{defs}</defs><g transform="{tr}">{svg}</g></svg>
+<div class="k"><i></i>PUNTA DE LANZA<span>EDICIÓN DEL {fecha}</span></div>
+<h1 class="t" style="top:{t_top}px;font-size:{t_fs}px">{titulo}</h1>{s}
+<div class="f"><img src="{LOGO}"/><span style="color:{c_sub}">WWW.STONES.MX/BLOG</span></div></div>"""
 
 
 # ---------- 31 dic · ¿Cuánto tarda implementar Odoo? · marfil, piedras de paso y bandera ----------
-def c_3112():
+def c_3112(v=False):
     P = [(604, 500, 82, 27, 1), (716, 446, 70, 23, 1), (814, 396, 60, 19.5, 1), (897, 351, 51, 16.5, 0),
          (966, 311, 44, 14, 0), (1024, 276, 38, 12, 0), (1072, 246, 33, 10.5, 0)]
     g = ''
@@ -53,54 +65,55 @@ def c_3112():
         else:
             g += f'<ellipse cx="{x}" cy="{y + ry * .32}" rx="{rx}" ry="{ry}" fill="#E4DFD2"/>'
             g += f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{MARFIL}" stroke="#1B1B1B" stroke-width="1.6" stroke-dasharray="5 5"/>'
-    # persona sobre la tercera piedra
-    x, y = P[2][0], P[2][1]
+    x, y = P[2][0], P[2][1]                                # persona sobre la tercera piedra
     g += (f'<g transform="translate({x},{y - 6})"><circle cx="0" cy="-74" r="11" fill="{JADE}"/>'
           f'<path d="M-13 -58 h26 a6 6 0 0 1 6 6 v34 a6 6 0 0 1 -6 6 h-26 a6 6 0 0 1 -6 -6 v-34 a6 6 0 0 1 6 -6z" fill="{JADE}"/>'
           f'<path d="M-9 -12 l-3 14 M9 -12 l8 12" stroke="{JADE}" stroke-width="8" stroke-linecap="round"/></g>')
-    # bandera del Go-Live
-    fx, fy = 1118, 226
+    fx, fy = 1118, 226                                     # bandera del Go-Live
     g += (f'<ellipse cx="{fx}" cy="{fy + 4}" rx="30" ry="9.5" fill="#E4DFD2"/><ellipse cx="{fx}" cy="{fy}" rx="30" ry="9.5" fill="{MARFIL}" stroke="#1B1B1B" stroke-width="1.6"/>'
           f'<line x1="{fx}" y1="{fy}" x2="{fx}" y2="{fy - 118}" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/>'
           f'<path d="M{fx} {fy - 118} l-66 20 l66 22z" fill="{ORO}"/>'
           f'<text x="{fx - 8}" y="{fy - 132}" text-anchor="end" font-size="12.5" letter-spacing="3.6" font-weight="500" fill="#111">GO-LIVE</text>')
-    return f"""<div class="c cla" style="background:{MARFIL};color:#111">
-<svg width="1200" height="630" viewBox="0 0 1200 630"><defs><filter id="b" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter></defs>{g}</svg>
-<div class="k"><i></i>PUNTA DE LANZA<span>EDICIÓN DEL 31 DE DICIEMBRE</span></div>
-<h1 class="t" style="top:150px">¿Cuánto tarda<br><span style="color:{JADE}">implementar Odoo?</span></h1>
-<p class="s" style="top:306px;color:#55534d">Paso a paso, hasta el Go-Live.</p>
-{pie('#55534d')}</div>"""
+    defs = '<filter id="b" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>'
+    tit = f'¿Cuánto tarda<br><span style="color:{JADE}">implementar Odoo?</span>'
+    if v:
+        return lienzo(v, 'cla', MARFIL, '#111', g, defs, '31 DE DICIEMBRE', tit, 'Paso a paso, hasta el Go-Live.', '#55534d',
+                      'translate(-545,420) scale(1.38)', 196, 84, 404)
+    return lienzo(v, 'cla', MARFIL, '#111', g, defs, '31 DE DICIEMBRE', tit, 'Paso a paso, hasta el Go-Live.', '#55534d', '', 150, 62, 306)
 
 
 # ---------- 1 ene · Tres números para arrancar el año · negro, tres instrumentos ----------
-def c_0101():
-    g = ''
-    R = 122
-    for n, (cx, ang, nombre) in enumerate(((228, 124, 'VENTAS'), (600, 62, 'COBRANZA'), (972, 98, 'FLUJO'))):
-        cy = 470
-        col = ORO if n == 1 else '#FFFFFF'
-        g += f'<path d="M{cx - R} {cy} A{R} {R} 0 0 1 {cx + R} {cy}" fill="none" stroke="#fff" stroke-width="2"/>'
-        g += f'<path d="M{cx - R + 26} {cy} A{R - 26} {R - 26} 0 0 1 {cx + R - 26} {cy}" fill="none" stroke="#3b3b3b" stroke-width="1"/>'
-        for a in range(0, 181, 15):
-            r0 = R - (16 if a % 45 == 0 else 9)
-            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-            g += (f'<line x1="{cx - r0 * ca:.1f}" y1="{cy - r0 * sa:.1f}" x2="{cx - (R - 3) * ca:.1f}" y2="{cy - (R - 3) * sa:.1f}" '
-                  f'stroke="{"#fff" if a % 45 == 0 else "#8a8a8a"}" stroke-width="{2 if a % 45 == 0 else 1.2}"/>')
-        ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        g += f'<line x1="{cx + 16 * ca:.1f}" y1="{cy + 16 * sa:.1f}" x2="{cx - (R - 22) * ca:.1f}" y2="{cy - (R - 22) * sa:.1f}" stroke="{col}" stroke-width="3.2" stroke-linecap="round"/>'
-        g += f'<circle cx="{cx}" cy="{cy}" r="8" fill="#101010" stroke="{col}" stroke-width="3"/>'
-        g += f'<line x1="{cx - R - 14}" y1="{cy}" x2="{cx + R + 14}" y2="{cy}" stroke="#3b3b3b" stroke-width="1"/>'
-        g += (f'<text x="{cx}" y="{cy + 38}" text-anchor="middle" font-size="14" letter-spacing="4.6" font-weight="500" fill="#fff">'
-              f'<tspan fill="{ORO}">0{n + 1}</tspan><tspan dx="12">{nombre}</tspan></text>')
-    return f"""<div class="c osc" style="background:radial-gradient(120% 90% at 50% 100%,#1d1d1d 0%,#0c0c0c 62%);color:#fff">
-<svg width="1200" height="630" viewBox="0 0 1200 630">{g}</svg>
-<div class="k"><i></i>PUNTA DE LANZA<span>EDICIÓN DEL 1 DE ENERO</span></div>
-<h1 class="t" style="top:124px;font-size:58px">Tres números<br><span style="color:{ORO}">para arrancar el año.</span></h1>
-{pie('#a9a9a9')}</div>"""
+def instrumento(cx, cy, R, ang, n, nombre):
+    col = ORO if n == 1 else '#FFFFFF'
+    g = f'<path d="M{cx - R} {cy} A{R} {R} 0 0 1 {cx + R} {cy}" fill="none" stroke="#fff" stroke-width="2"/>'
+    g += f'<path d="M{cx - R + 26} {cy} A{R - 26} {R - 26} 0 0 1 {cx + R - 26} {cy}" fill="none" stroke="#3b3b3b" stroke-width="1"/>'
+    for a in range(0, 181, 15):
+        r0 = R - (16 if a % 45 == 0 else 9)
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        g += (f'<line x1="{cx - r0 * ca:.1f}" y1="{cy - r0 * sa:.1f}" x2="{cx - (R - 3) * ca:.1f}" y2="{cy - (R - 3) * sa:.1f}" '
+              f'stroke="{"#fff" if a % 45 == 0 else "#8a8a8a"}" stroke-width="{2 if a % 45 == 0 else 1.2}"/>')
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    g += f'<line x1="{cx + 16 * ca:.1f}" y1="{cy + 16 * sa:.1f}" x2="{cx - (R - 22) * ca:.1f}" y2="{cy - (R - 22) * sa:.1f}" stroke="{col}" stroke-width="3.2" stroke-linecap="round"/>'
+    g += f'<circle cx="{cx}" cy="{cy}" r="8" fill="#101010" stroke="{col}" stroke-width="3"/>'
+    g += f'<line x1="{cx - R - 14}" y1="{cy}" x2="{cx + R + 14}" y2="{cy}" stroke="#3b3b3b" stroke-width="1"/>'
+    fs = 14 if R < 140 else 17
+    g += (f'<text x="{cx}" y="{cy + (38 if R < 140 else 46)}" text-anchor="middle" font-size="{fs}" letter-spacing="4.6" font-weight="500" fill="#fff">'
+          f'<tspan fill="{ORO}">0{n + 1}</tspan><tspan dx="12">{nombre}</tspan></text>')
+    return g
+
+
+def c_0101(v=False):
+    datos = ((124, 'VENTAS'), (62, 'COBRANZA'), (98, 'FLUJO'))
+    tit = f'Tres números<br><span style="color:{ORO}">para arrancar el año.</span>'
+    if v:
+        g = ''.join(instrumento(540, 640 + n * 250, 158, a, n, nom) for n, (a, nom) in enumerate(datos))
+        return lienzo(v, 'osc', 'radial-gradient(120% 70% at 50% 100%,#1d1d1d 0%,#0c0c0c 62%)', '#fff', g, '', '1 DE ENERO', tit, '', '#a9a9a9', '', 196, 76, 0)
+    g = ''.join(instrumento(228 + n * 372, 470, 122, a, n, nom) for n, (a, nom) in enumerate(datos))
+    return lienzo(v, 'osc', 'radial-gradient(120% 90% at 50% 100%,#1d1d1d 0%,#0c0c0c 62%)', '#fff', g, '', '1 DE ENERO', tit, '', '#a9a9a9', '', 124, 58, 0)
 
 
 # ---------- 2 ene · De TinyERP a Odoo · plata, tres placas ----------
-def c_0201():
+def c_0201(v=False):
     def placa(cx, cy, w, h, rot, fondo, texto, color, fs, peso, sombra):
         x, y = -w / 2, -h / 2
         return (f'<g transform="translate({cx},{cy}) rotate({rot})">'
@@ -114,16 +127,17 @@ def c_0201():
          + placa(912, 286, 372, 116, 4, '#B4B4AF', 'OpenERP', '#5E5E5A', 52, 400, .2)
          + placa(868, 438, 430, 146, -2, '#111111', 'Odoo', '#FFFFFF', 82, 500, .34)
          + f'<circle cx="1046" cy="398" r="7" fill="{ORO}"/>')
-    return f"""<div class="c cla" style="background:linear-gradient(135deg,#E9E9E5 0%,#D2D2CE 60%,#C4C4C0 100%);color:#111">
-<svg width="1200" height="630" viewBox="0 0 1200 630"><defs><filter id="b" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter></defs>{g}</svg>
-<div class="k"><i></i>PUNTA DE LANZA<span>EDICIÓN DEL 2 DE ENERO</span></div>
-<h1 class="t" style="top:262px">De TinyERP<br><span style="color:{JADE}">a Odoo.</span></h1>
-<p class="s" style="top:418px;color:#4c4c48">Un mismo sistema, tres nombres.</p>
-{pie('#4c4c48')}</div>"""
+    defs = '<filter id="b" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>'
+    fondo = 'linear-gradient(135deg,#E9E9E5 0%,#D2D2CE 60%,#C4C4C0 100%)'
+    tit = f'De TinyERP<br><span style="color:{JADE}">a Odoo.</span>'
+    if v:
+        return lienzo(v, 'cla', fondo, '#111', g, defs, '2 DE ENERO', tit, 'Un mismo sistema, tres nombres.', '#4c4c48',
+                      'translate(-780,430) scale(1.5)', 196, 84, 404)
+    return lienzo(v, 'cla', fondo, '#111', g, defs, '2 DE ENERO', tit, 'Un mismo sistema, tres nombres.', '#4c4c48', '', 262, 62, 418)
 
 
 # ---------- 3 ene · El SPoC del cliente · blanco, todas las líneas por un solo punto ----------
-def c_0301():
+def c_0301(v=False):
     cx, cy = 858, 338
     izq = [(628, y) for y in (170, 254, 338, 422, 506)]
     der = [(1090, y) for y in (238, 338, 438)]
@@ -142,12 +156,11 @@ def c_0301():
     g += (f'<text x="{cx}" y="{cy + 98}" text-anchor="middle" font-size="19" font-weight="500" fill="#111" letter-spacing="1">SPoC</text>'
           f'<text x="628" y="124" text-anchor="middle" font-size="11.5" letter-spacing="3.4" font-weight="500" fill="#77776f">TU EMPRESA</text>'
           f'<text x="1090" y="190" text-anchor="middle" font-size="11.5" letter-spacing="3.4" font-weight="500" fill="{JADE}">EL PROYECTO</text>')
-    return f"""<div class="c cla" style="background:#FBFAF7;color:#111">
-<svg width="1200" height="630" viewBox="0 0 1200 630">{g}</svg>
-<div class="k"><i></i>PUNTA DE LANZA<span>EDICIÓN DEL 3 DE ENERO</span></div>
-<h1 class="t" style="top:176px">El SPoC<br>del cliente.</h1>
-<p class="s" style="top:332px;color:#55534d">Una sola voz entre tu empresa<br>y el proyecto.</p>
-{pie('#55534d')}</div>"""
+    tit = 'El SPoC<br>del cliente.'
+    sub = 'Una sola voz entre tu empresa<br>y el proyecto.'
+    if v:
+        return lienzo(v, 'cla', '#FBFAF7', '#111', g, '', '3 DE ENERO', tit, sub, '#55534d', 'translate(-838,372) scale(1.6)', 196, 84, 404)
+    return lienzo(v, 'cla', '#FBFAF7', '#111', g, '', '3 DE ENERO', tit, sub, '#55534d', '', 176, 62, 332)
 
 
 PIEZAS = [('2026-12-31', 'Jue 31 dic · ¿Cuánto tarda implementar Odoo?', c_3112),
@@ -156,30 +169,37 @@ PIEZAS = [('2026-12-31', 'Jue 31 dic · ¿Cuánto tarda implementar Odoo?', c_31
           ('2027-01-03', 'Dom 3 ene · El SPoC del cliente', c_0301)]
 
 if __name__ == '__main__':
-    ims = []
+    anchas, altas = [], []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
-        pg = b.new_page(viewport={'width': 1200, 'height': 630}, device_scale_factor=2)
-        for fecha, rot, fn in PIEZAS:
-            h = os.path.join(D, f'_{fecha}.html')
-            open(h, 'w', encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>{fn()}')
-            pg.goto('file://' + h); pg.wait_for_timeout(400)
-            tmp = os.path.join(OUT, f'_{fecha}@2x.png'); pg.screenshot(path=tmp)
-            im = Image.open(tmp).convert('RGB').resize((1200, 630), Image.LANCZOS)
-            dst = os.path.join(OUT, f'portada_edicion_{fecha}_1200x630.png'); im.save(dst, optimize=True)
-            os.remove(tmp); ims.append((im, rot)); print(dst, os.path.getsize(dst) // 1024, 'KB')
+        for v, (W, H) in ((False, (1200, 630)), (True, (1080, 1350))):
+            pg = b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=2)
+            for fecha, rot, fn in PIEZAS:
+                h = os.path.join(D, f'_{fecha}{"_v" if v else ""}.html')
+                open(h, 'w', encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>{fn(v)}')
+                pg.goto('file://' + h); pg.wait_for_timeout(400)
+                tmp = os.path.join(OUT, f'_{fecha}@2x.png'); pg.screenshot(path=tmp)
+                im = Image.open(tmp).convert('RGB').resize((W, H), Image.LANCZOS); os.remove(tmp)
+                if v:
+                    dst = os.path.join(OUT, f'portada_edicion_{fecha}_1080x1350.jpg'); im.save(dst, quality=93, subsampling=0); altas.append((im, rot))
+                else:
+                    dst = os.path.join(OUT, f'nueva_{fecha}_1200x630.png'); im.save(dst, optimize=True); anchas.append((im, rot))
+                print(dst, os.path.getsize(dst) // 1024, 'KB')
+            pg.close()
         b.close()
-    W, M = 1300, 50
+    M = 50
     FH = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf', 24)
     FP = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Light.ttf', 23)
-    FT = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf', 26)
-    alto = 150 + len(ims) * (630 + 96)
-    hoja = Image.new('RGB', (W, alto), (255, 255, 255)); d = ImageDraw.Draw(hoja)
-    d.text((M, 42), 'PUNTA DE LANZA · UNA IMAGEN PROPIA POR EDICIÓN', font=FH, fill=(20, 20, 20))
-    d.text((M, 80), 'Para LinkedIn y Facebook (1200 × 630). Por autorizar: nada está subido.', font=FP, fill=(110, 110, 106))
-    d.line((M, 124, W - M, 124), fill=(20, 20, 20), width=2)
-    y = 150
-    for im, rot in ims:
-        d.text((M, y), rot, font=FT, fill=(17, 17, 17)); y += 46
-        hoja.paste(im, (M, y)); d.rectangle((M, y, M + 1199, y + 629), outline=(205, 205, 200)); y += 630 + 50
-    p = os.path.join(D, 'Imagenes por edicion - 31 dic a 3 ene.jpg'); hoja.save(p, quality=90); print(p, hoja.size)
+    FT2 = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf', 22)
+    cw, ch, G = 580, 725, 40                               # hoja de las de Instagram, en cuadrícula de 2 x 2
+    W2 = M * 2 + cw * 2 + G
+    alto = 150 + 2 * (ch + 46 + 44)
+    hoja = Image.new('RGB', (W2, alto), (255, 255, 255)); d = ImageDraw.Draw(hoja)
+    d.text((M, 42), 'PUNTA DE LANZA · LA IMAGEN DE CADA EDICIÓN, PARA INSTAGRAM', font=FH, fill=(20, 20, 20))
+    d.text((M, 80), 'Formato 4:5 (1080 × 1350), para los días sin reel o carrusel. Por autorizar.', font=FP, fill=(110, 110, 106))
+    d.line((M, 124, W2 - M, 124), fill=(20, 20, 20), width=2)
+    for i, (im, rot) in enumerate(altas):
+        x = M + (i % 2) * (cw + G); y = 150 + (i // 2) * (ch + 46 + 44)
+        d.text((x, y), rot.split(' · ')[0], font=FT2, fill=(17, 17, 17))
+        mini = im.resize((cw, ch), Image.LANCZOS); hoja.paste(mini, (x, y + 40)); d.rectangle((x, y + 40, x + cw - 1, y + 40 + ch - 1), outline=(205, 205, 200))
+    p = os.path.join(D, 'Imagenes por edicion para Instagram - 31 dic a 3 ene.jpg'); hoja.save(p, quality=90); print(p, hoja.size)
